@@ -4,8 +4,8 @@
 
 ## Prerequisites
 
-- Node.js and pnpm available locally
-- Dependencies installed with `pnpm install`
+- Node.js 22.12+ and pnpm 10.32.1 (the version pinned in `package.json`)
+- Dependencies installed with `pnpm install --frozen-lockfile`. The lockfile pairs Vinext 1.4.6 with Vite 8 and matching React, React DOM, and React Server DOM versions.
 - Cloudflare authentication before the first real deploy:
 
 ```bash
