@@ -58,6 +58,16 @@ describe("About Nocturnal Editorial profile (T2)", () => {
     expect(profileSlice).toContain("Architecture &amp; DevSecOps");
   });
 
+  it("connects the editorial profile landmark to its public Person identifier", () => {
+    const markup = renderToStaticMarkup(createElement(AboutPage));
+
+    expect(markup).toContain('href="#about-profile"');
+    expect(markup).toContain(
+      '<section id="person" class="about-profile" aria-labelledby="about-profile-heading">',
+    );
+    expect(markup).toMatch(/<section id="person"[^>]*><script type="application\/ld\+json">[^<]*"@type":"ProfilePage"/);
+  });
+
   it("discloses the existing contact channel destination explicitly without inventing new channels", () => {
     const markup = renderToStaticMarkup(createElement(AboutPage));
 

@@ -1,7 +1,9 @@
 import Link from "vinext/shims/link";
 
 import { PageShell } from "../../components/page-shell";
+import { SeoJsonLd } from "../../components/seo-json-ld";
 import { loadAbout, loadBlogPosts, loadProjects, mdxComponents } from "../../lib/content";
+import { PERSON_FRAGMENT, profilePageJsonLd } from "../../lib/search-structured-data";
 import { buildMetadata } from "../../lib/seo";
 
 const X_PROFILE_URL = "https://x.com/Ghandyofmetal";
@@ -157,11 +159,12 @@ export default function AboutPage() {
 
         {about && Content ? (
           <section
-            id="about-profile"
+            id={PERSON_FRAGMENT}
             className="about-profile"
             aria-labelledby="about-profile-heading"
           >
-            <div className="about-profile__header">
+            <SeoJsonLd data={profilePageJsonLd} />
+            <div id="about-profile" className="about-profile__header">
               <p className="about-note">02 / Method &amp; Technical Depth</p>
               <h2 id="about-profile-heading" className="about-section__title">
                 Background, disciplines, and how I work
@@ -171,6 +174,12 @@ export default function AboutPage() {
             <div className="about-mdx">
               <Content components={mdxComponents} />
             </div>
+            <p className="about-measure">
+              See how I built this portfolio in the{" "}
+              <Link className="about-secondary-link" href="/projects/webvinext-site">
+                WebVinext case study
+              </Link>.
+            </p>
           </section>
         ) : (
           <section className="surface-raised empty-state muted">

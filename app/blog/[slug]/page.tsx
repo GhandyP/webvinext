@@ -2,8 +2,13 @@ import Link from "vinext/shims/link";
 import { notFound } from "vinext/shims/navigation";
 
 import { PageShell } from "../../../components/page-shell";
+import { SeoJsonLd } from "../../../components/seo-json-ld";
 import { getBlogPostBySlug, loadBlogPosts, mdxComponents } from "../../../lib/content";
+import { PROFILE_PATH, blogPostingJsonLd } from "../../../lib/search-structured-data";
 import { buildMetadata } from "../../../lib/seo";
+import { SITE_NAME } from "../../../lib/site-config";
+
+const ATTRIBUTED_SLUG = "lessons-from-astro-cloudflare-portfolio";
 
 interface BlogPostPageProps {
   params: {
@@ -11,11 +16,12 @@ interface BlogPostPageProps {
   };
 }
 
-function formatDate(date: string): string {
+function formatDate(date: string, timeZone?: string): string {
   return new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
+    ...(timeZone ? { timeZone } : {}),
   });
 }
 
@@ -61,10 +67,14 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const Content = post.Content;
+  const showAuthor = post.slug === ATTRIBUTED_SLUG;
+  // Keep the pilot's visible calendar dates aligned with its UTC timestamps.
+  const timeZone = showAuthor ? "UTC" : undefined;
 
   return (
     <PageShell currentPath={`/blog/${post.slug}`}>
       <article className="article-page">
+        {showAuthor ? <SeoJsonLd data={blogPostingJsonLd(post)} /> : null}
         <header className="article-hero" aria-labelledby="article-title">
           <p className="article-note">Blog / Article</p>
           <h1 id="article-title" className="article-hero__title">
@@ -73,13 +83,18 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           <p className="article-hero__lede">{post.description}</p>
 
           <div className="article-meta">
+            {showAuthor ? (
+              <span>
+                By{" "}<Link className="article-secondary-link" href={PROFILE_PATH}>{SITE_NAME}</Link>
+              </span>
+            ) : null}
             <span>
-              Published <time dateTime={post.date}>{formatDate(post.date)}</time>
+              Published <time dateTime={post.date}>{formatDate(post.date, timeZone)}</time>
             </span>
 
             {post.updatedDate ? (
               <span>
-                Updated <time dateTime={post.updatedDate}>{formatDate(post.updatedDate)}</time>
+                Updated <time dateTime={post.updatedDate}>{formatDate(post.updatedDate, timeZone)}</time>
               </span>
             ) : null}
           </div>

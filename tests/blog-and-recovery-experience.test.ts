@@ -63,6 +63,17 @@ describe("Blog, Article and Not-Found Nocturnal Editorial surfaces (T4)", () => 
     expect(markup).toContain('href="/"');
   });
 
+  it("renders pilot attribution alongside the editorial metadata and article landmarks", () => {
+    const markup = renderToStaticMarkup(
+      createElement(BlogPostPage, { params: { slug: "lessons-from-astro-cloudflare-portfolio" } }),
+    );
+
+    expect(markup).toContain('<header class="article-hero" aria-labelledby="article-title">');
+    expect(markup).toMatch(/<div class="article-meta"><span>By <a\b[^>]*class="article-secondary-link"[^>]*>Ghandy<\/a>/);
+    expect(markup).toContain('"@type":"BlogPosting"');
+    expect(markup).toContain('<nav class="article-return" aria-label="Article navigation">');
+  });
+
   it("marks Blog as the only active section without marking it as the current page on article detail", () => {
     const [post] = loadBlogPosts();
     if (!post) throw new Error("Expected a published post to render");
