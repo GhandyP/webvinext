@@ -61,7 +61,19 @@ describe("Blog, Article and Not-Found Nocturnal Editorial surfaces (T4)", () => 
     expect(markup).toContain("Back to blog");
     expect(markup).toContain('href="/projects"');
     expect(markup).toContain('href="/"');
+  });
+
+  it("marks Blog as the only active section without marking it as the current page on article detail", () => {
+    const [post] = loadBlogPosts();
+    if (!post) throw new Error("Expected a published post to render");
+    const markup = renderToStaticMarkup(createElement(BlogPostPage, { params: { slug: post.slug } }));
+    const sectionLinks = markup.match(/<a\b[^>]*\sdata-section-active="true"[^>]*>/g) ?? [];
+
     expect(markup).not.toContain('aria-current="page"');
+    expect(sectionLinks).toEqual([
+      expect.stringContaining('href="/blog"'),
+    ]);
+    expect(sectionLinks[0]).toContain("site-header__link--active");
   });
 
   it("renders Not-Found as a recognizable recovery screen with one obvious primary return action and no active nav item", () => {

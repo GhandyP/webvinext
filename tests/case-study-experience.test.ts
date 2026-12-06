@@ -91,10 +91,18 @@ describe("Case study Nocturnal Editorial handoff (T4)", () => {
     expect(styles).toContain("var(--bg-secondary)");
   });
 
-  it("avoids false aria-current=page on detail routes and uses vinext/shims/link for internal navigation", async () => {
+  it("marks Projects as the only active section without marking it as the current page on project detail", () => {
     const markup = renderCaseStudy("webvinext-site");
-    expect(markup).not.toContain('aria-current="page"');
+    const sectionLinks = markup.match(/<a\b[^>]*\sdata-section-active="true"[^>]*>/g) ?? [];
 
+    expect(markup).not.toContain('aria-current="page"');
+    expect(sectionLinks).toEqual([
+      expect.stringContaining('href="/projects"'),
+    ]);
+    expect(sectionLinks[0]).toContain("site-header__link--active");
+  });
+
+  it("uses vinext/shims/link for internal navigation", async () => {
     const source = await readFile(
       resolve(import.meta.dirname, "..", "app/projects/[slug]/page.tsx"),
       "utf8",
