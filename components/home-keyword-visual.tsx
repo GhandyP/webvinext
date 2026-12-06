@@ -99,23 +99,6 @@ export function getKeywordVisualPlacement({ anchor, panel, viewport }: KeywordVi
   return { left, top, maxHeight, side };
 }
 
-export interface KeywordVisualEscapeOwnership {
-  eventTargetInside: boolean;
-  activeElementInside: boolean;
-  activeElementIsBody: boolean;
-  pointerWithin: boolean;
-}
-
-export function shouldHandleKeywordVisualEscape(
-  ownership: KeywordVisualEscapeOwnership,
-): boolean {
-  return (
-    ownership.eventTargetInside ||
-    ownership.activeElementInside ||
-    (ownership.activeElementIsBody && ownership.pointerWithin)
-  );
-}
-
 export interface KeywordVisualState {
   imageCount: number;
   open: boolean;
@@ -241,7 +224,6 @@ export function HomeKeywordVisual({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const pointerActivationRef = useRef<PointerActivation | null>(null);
-  const pointerWithinRef = useRef(false);
   const suppressTriggerOpenRef = useRef(false);
   const interactionTimeoutRef = useRef<number | null>(null);
   const hoverCloseTimeoutRef = useRef<number | null>(null);
@@ -316,17 +298,11 @@ export function HomeKeywordVisual({
     };
     const dismissOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      const target = event.target;
-      const ownership = shouldHandleKeywordVisualEscape({
-        eventTargetInside: target instanceof Node && rootRef.current?.contains(target) === true,
-        activeElementInside: rootRef.current?.contains(document.activeElement) === true,
-        activeElementIsBody: document.activeElement === document.body,
-        pointerWithin: pointerWithinRef.current,
-      });
-      if (!ownership) return;
-      event.preventDefault();
       closePreview();
-      focusTriggerWithoutReopening();
+      if (rootRef.current?.contains(document.activeElement)) {
+        event.preventDefault();
+        focusTriggerWithoutReopening();
+      }
     };
 
     document.addEventListener("pointerdown", dismissOnOutsidePointer);
@@ -422,13 +398,11 @@ export function HomeKeywordVisual({
   function handlePointerEnter(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "touch") return;
     clearHoverCloseTimeout();
-    pointerWithinRef.current = true;
     dispatch({ type: "open" });
   }
 
   function handlePointerLeave(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "touch") return;
-    pointerWithinRef.current = false;
     if (rootRef.current?.contains(document.activeElement)) return;
     clearHoverCloseTimeout();
     hoverCloseTimeoutRef.current = window.setTimeout(() => {

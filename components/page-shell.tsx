@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "vinext/shims/link";
 
 import { HomeKeywordVisual } from "./home-keyword-visual";
 import { SiteFooter } from "./site-footer";
@@ -68,9 +69,9 @@ export function PageShell({
                   <div className="page-hero__actions">
                     <a className="button" href="#working-example">See a working example</a>
                     <a className="button-secondary" href="https://x.com/Ghandyofmetal">
-                      Let’s talk
+                      Let’s talk on X
                     </a>
-                    <a className="section-link" href="/about">How I work</a>
+                    <Link className="section-link" href="/about">How I work</Link>
                   </div>
                 ) : null}
               </div>

@@ -133,7 +133,8 @@ describe("people-first Home experience", () => {
     const featuredWork = markup.slice(start, end);
     const retainedDetail = renderProject("general-financial-risk-pymc");
 
-    expect(featuredWork).toContain('href="/projects/finanzas-riesgo-pymc"');
+    expect(featuredWork).toContain('<h3 class="project-card__title"><a href="/projects/finanzas-riesgo-pymc"');
+    expect(featuredWork).not.toContain('<h2 class="project-card__title">');
     expect(featuredWork).not.toContain('href="/projects/general-financial-risk-pymc"');
     expect(markup).toContain(`There are ${loadProjects().length} published projects to explore.`);
     expect(retainedDetail).toContain("Financial Risk with PyMC");

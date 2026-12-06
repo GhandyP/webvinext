@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
@@ -10,7 +11,6 @@ import {
   createKeywordVisualState,
   getKeywordVisualPlacement,
   keywordVisualReducer,
-  shouldHandleKeywordVisualEscape,
   type HomeKeywordImage,
 } from "../components/home-keyword-visual";
 
@@ -94,33 +94,13 @@ describe("Home keyword visual previews", () => {
     expect(narrow).toEqual({ left: 12, top: 12, maxHeight: 168, side: "above" });
   });
 
-  it("assigns Escape to the focused preview or the sole hovered preview", () => {
-    const focusedOwner = {
-      eventTargetInside: true,
-      activeElementInside: true,
-      activeElementIsBody: false,
-      pointerWithin: false,
-    };
-    const competingHoveredPreview = {
-      eventTargetInside: false,
-      activeElementInside: false,
-      activeElementIsBody: false,
-      pointerWithin: true,
-    };
-    const hoveredOwner = {
-      eventTargetInside: false,
-      activeElementInside: false,
-      activeElementIsBody: true,
-      pointerWithin: true,
-    };
+  it("dismisses an open preview on document Escape and only restores focus from inside", async () => {
+    const source = await readFile(new URL("../components/home-keyword-visual.tsx", import.meta.url), "utf8");
+    const handler = source.match(/const dismissOnEscape = \(event: KeyboardEvent\) => \{([\s\S]*?)\n    \};/)?.[1];
 
-    expect(shouldHandleKeywordVisualEscape(focusedOwner)).toBe(true);
-    expect(shouldHandleKeywordVisualEscape(competingHoveredPreview)).toBe(false);
-    expect(shouldHandleKeywordVisualEscape(hoveredOwner)).toBe(true);
-    expect(shouldHandleKeywordVisualEscape({
-      ...hoveredOwner,
-      pointerWithin: false,
-    })).toBe(false);
+    expect(source).toContain('document.addEventListener("keydown", dismissOnEscape)');
+    expect(source).toContain('document.removeEventListener("keydown", dismissOnEscape)');
+    expect(handler).toMatch(/^\s*if \(event\.key !== "Escape"\) return;\s*closePreview\(\);\s*if \(rootRef\.current\?\.contains\(document\.activeElement\)\) \{[^}]*focusTriggerWithoutReopening\(\);\s*\}\s*$/);
   });
 
   it("opens on hover or keyboard focus, toggles on touch, and closes on dismissal", () => {

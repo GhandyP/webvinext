@@ -1,3 +1,5 @@
+import Link from "vinext/shims/link";
+
 import { BlogCard } from "../components/blog-card";
 import { PageShell } from "../components/page-shell";
 import { ProjectCard } from "../components/project-card";
@@ -49,7 +51,7 @@ export default function HomePage() {
             <div className="home-evidence__intro">
               <p className="home-evidence__kind">Personal project · {exampleProject.status}</p>
               <h3 className="home-evidence__title">
-                <a href={`/projects/${exampleProject.slug}`}>{exampleProject.title}</a>
+                <Link href={`/projects/${exampleProject.slug}`} prefetch={false}>{exampleProject.title}</Link>
               </h3>
               <p>
                 This site is a place to explore what I build, how I think, and what I am learning.
@@ -75,9 +77,9 @@ export default function HomePage() {
             </dl>
 
             <div className="link-row">
-              <a className="section-link" href={`/projects/${exampleProject.slug}`}>
+              <Link className="section-link" href={`/projects/${exampleProject.slug}`} prefetch={false}>
                 Explore this project
-              </a>
+              </Link>
               {exampleProject.repositoryUrl ? (
                 <a className="section-link" href={exampleProject.repositoryUrl}>Inspect the source</a>
               ) : null}
@@ -86,7 +88,7 @@ export default function HomePage() {
         ) : (
           <p>
             No case study is available here yet. You can still{" "}
-            <a className="section-link" href="/projects">explore the project collection</a>.
+            <Link className="section-link" href="/projects">explore the project collection</Link>.
           </p>
         )}
       </section>
@@ -100,13 +102,13 @@ export default function HomePage() {
               There are {allProjects.length} published projects to explore.
             </p>
           </div>
-          <a className="section-link" href="/projects">Browse all projects</a>
+          <Link className="section-link" href="/projects">Browse all projects</Link>
         </div>
 
         {featuredProjects.length > 0 ? (
           <div className="section-grid section-grid--cards">
             {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard key={project.slug} project={project} headingLevel="h3" />
             ))}
           </div>
         ) : (
@@ -122,7 +124,7 @@ export default function HomePage() {
               Notes on decisions, systems, and what I am learning along the way.
             </p>
           </div>
-          <a className="section-link" href="/blog">Read all articles</a>
+          <Link className="section-link" href="/blog">Read all articles</Link>
         </div>
 
         {recentPosts.length > 0 ? (
@@ -147,7 +149,7 @@ export default function HomePage() {
           </p>
         </div>
         <div className="home-conversation__action">
-          <a className="button" href="https://x.com/Ghandyofmetal">Let’s talk</a>
+          <a className="button" href="https://x.com/Ghandyofmetal">Let’s talk on X</a>
           <p className="home-conversation__channel">Existing contact channel: X</p>
         </div>
       </section>
