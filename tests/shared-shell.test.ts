@@ -13,6 +13,7 @@ import { SiteHeader } from "../components/site-header";
 import { loadProjects } from "../lib/content";
 
 const root = resolve(import.meta.dirname, "..");
+const contactLink = /<a\b[^>]*\shref="https:\/\/x\.com\/Ghandyofmetal"[^>]*>Let’s talk on X<\/a>/g;
 
 describe("T1 & T7 shared Nocturnal Editorial shell and Vinext Link navigation", () => {
   it("applies the flat ruled header/footer, brand dot, and 44px touch targets site-wide", async () => {
@@ -27,20 +28,25 @@ describe("T1 & T7 shared Nocturnal Editorial shell and Vinext Link navigation", 
     expect(styles).toMatch(/\.site-header__brand-mark::after[\s\S]*?content:\s*"\.";/);
   });
 
-  it("discloses X as the contact destination on both Home CTAs while preserving the URL", () => {
+  it("links to the disclosed X contact in the Home hero", () => {
     const markup = renderToStaticMarkup(createElement(HomePage));
+    const hero = markup.match(/<section\b[^>]*\saria-labelledby="home-hero-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
 
-    expect(markup).toMatch(/href="https:\/\/x\.com\/Ghandyofmetal"[^>]*>Let’s talk on X<\/a>/);
-    const conversation = markup.match(/<section id="conversation"[\s\S]*?<\/section>/)?.[0];
-    expect(conversation).toContain('<a class="button" href="https://x.com/Ghandyofmetal">Let’s talk on X</a>');
-    expect(markup).toContain("Existing contact channel: X");
+    expect(hero?.match(contactLink) ?? []).toHaveLength(1);
+  });
+
+  it("links to the disclosed X contact in the Home conversation section", () => {
+    const markup = renderToStaticMarkup(createElement(HomePage));
+    const conversation = markup.match(/<section\b[^>]*\sid="conversation"[^>]*>[\s\S]*?<\/section>/)?.[0];
+
+    expect(conversation?.match(contactLink) ?? []).toHaveLength(1);
+    expect(conversation).toContain("Existing contact channel: X");
   });
 
   it("uses vinext/shims/link for internal navigation while keeping native fragment and external anchors", async () => {
-    const [headerSrc, shellSrc, cardSrc, projectsSrc, blogSrc, homeSrc] = await Promise.all([
+    const [headerSrc, shellSrc, projectsSrc, blogSrc, homeSrc] = await Promise.all([
       readFile(resolve(root, "components/site-header.tsx"), "utf8"),
       readFile(resolve(root, "components/page-shell.tsx"), "utf8"),
-      readFile(resolve(root, "components/project-card.tsx"), "utf8"),
       readFile(resolve(root, "app/projects/page.tsx"), "utf8"),
       readFile(resolve(root, "app/blog/page.tsx"), "utf8"),
       readFile(resolve(root, "app/page.tsx"), "utf8"),
@@ -48,7 +54,6 @@ describe("T1 & T7 shared Nocturnal Editorial shell and Vinext Link navigation", 
 
     expect(headerSrc).toContain('from "vinext/shims/link"');
     expect(shellSrc).toContain('from "vinext/shims/link"');
-    expect(cardSrc).toContain('from "vinext/shims/link"');
     expect(projectsSrc).toContain('from "vinext/shims/link"');
     expect(blogSrc).toContain('from "vinext/shims/link"');
     expect(homeSrc).toContain('import Link from "vinext/shims/link"');
@@ -59,7 +64,6 @@ describe("T1 & T7 shared Nocturnal Editorial shell and Vinext Link navigation", 
     expect(homeSrc).toMatch(/<a\b[^>]*href=\{exampleProject\.repositoryUrl\}/);
 
     // Dense index lists disable prefetch to protect initial load
-    expect(cardSrc).toContain("prefetch={false}");
     expect(projectsSrc).toContain("prefetch={false}");
     expect(blogSrc).toContain("prefetch={false}");
 

@@ -8,12 +8,27 @@ interface ProjectCardProps {
   headingLevel?: "h2" | "h3";
 }
 
+const INTERNAL_ORIGIN = "https://example.invalid";
+
+function isInternalSitePath(href: string): boolean {
+  if (!href.startsWith("/") || /[\u0000-\u001f\u007f\\]/.test(href)) {
+    return false;
+  }
+
+  try {
+    return new URL(href, INTERNAL_ORIGIN).origin === INTERNAL_ORIGIN;
+  } catch {
+    return false;
+  }
+}
+
 export function ProjectCard({
   project,
   href = `/projects/${project.slug}`,
   headingLevel: Heading = "h2",
 }: ProjectCardProps) {
   const statusClass = `project-card__status project-card__status--${project.status.toLowerCase()}`;
+  const useInternalLink = isInternalSitePath(href);
 
   return (
     <article className="card-panel project-card">
@@ -28,7 +43,7 @@ export function ProjectCard({
       </div>
 
       <Heading className="project-card__title">
-        {href.startsWith("/") ? (
+        {useInternalLink ? (
           <Link href={href} prefetch={false}>{project.title}</Link>
         ) : (
           <a href={href}>{project.title}</a>
