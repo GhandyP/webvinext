@@ -1,6 +1,6 @@
 ---
 title: "Job Satisfaction with PyMC"
-description: "Bayesian model for estimating job satisfaction and detecting at-risk employees with visual support."
+description: "Bayesian workflow with PyMC, FastAPI, and Flutter estimating the probability of below-threshold job satisfaction scores."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,29 @@ featured: false
 slug: "rrhh-satisfaccion-laboral-pymc"
 category: "data"
 highlights:
-  - "Job satisfaction prediction"
-  - "Thresholds for risk cases"
-  - "Flutter frontend for loading and review"
-  - "Focused on retention and wellbeing"
-architecture: "FastAPI service backed by PyMC and Flutter visualization for loading records and viewing estimated risk"
+  - "Bayesian estimation of below-threshold job satisfaction probability"
+  - "Configurable intervention thresholds distinct from exit-turnover prediction"
+  - "FastAPI service exposing structured risk outputs from a PyMC model"
+  - "Flutter interface for loading employee records and reviewing satisfaction risk"
+architecture: "Three-layer stack pairing a PyMC Bayesian satisfaction-threshold model with a FastAPI service and a Flutter client for loading records and inspecting below-threshold risk."
 challenges:
-  - "Defining a useful intervention threshold"
-  - "Maintaining score interpretability"
-  - "Avoiding noise in input data"
-outcome: "A tool for detecting satisfaction issues before they affect turnover"
+  - "Choosing a practical satisfaction cutoff for preventive follow-up"
+  - "Keeping posterior risk scores interpretable across noisy self-reported inputs"
+  - "Validating uploaded records cleanly between the Flutter client and FastAPI service"
+outcome: "A structured workflow for estimating below-threshold satisfaction probabilities and inspecting follow-up priorities in a visual interface."
 ---
 
 ## Problem
 
-Job satisfaction changes with many variables, and it is worth measuring before it leads to exits or underperformance.
+Job satisfaction fluctuates across noisy survey and workplace signals, making raw single scores difficult to act on consistently. Preventive review benefits from estimating the probability that a record falls below a defined satisfaction threshold rather than waiting for downstream exits.
 
-## Approach
+## What Was Built
 
-I built a Bayesian model that estimates the probability of cases below threshold and shows the result in an app.
+- **Below-threshold satisfaction model (PyMC / Python):** Estimates the probability of low job satisfaction relative to a configurable threshold, distinct from directly predicting employee exits.
+- **Scoring service (FastAPI):** Wraps the Bayesian model behind an API contract that accepts uploaded records and returns structured risk scores.
+- **Review interface (Flutter):** Lets users load records and inspect cases flagged below the configured satisfaction threshold.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The project helps prioritize follow-up and preventive actions.
+- **What this record covers:** The PyMC → FastAPI → Flutter workflow for below-threshold job satisfaction scoring and threshold-based visual review.
+- **What is not attached publicly:** No public repository, live demo, employee survey dataset, or validated wellbeing/retention outcome is linked to this entry. Treat this write-up as a modeling and interface workflow description rather than an audited HR deployment.

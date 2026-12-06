@@ -1,6 +1,6 @@
 ---
 title: "Employee Turnover with PyMC"
-description: "Bayesian model for estimating HR turnover risk using tenure, satisfaction, salary, and workload."
+description: "Applied PyMC notebook guide using simulated data and Bayesian logistic regression to estimate individual employee turnover risk."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -11,26 +11,29 @@ featured: false
 slug: "rrhh-rotacion-empleados-pymc"
 category: "data"
 highlights:
-  - "Turnover prediction with Bayesian logistic regression"
-  - "Key signals: tenure, satisfaction, salary, and workload"
-  - "Early identification of at-risk employees"
-  - "Foundation for more precise retention strategies"
-architecture: "Applied notebook/guide with data simulation, probabilistic modeling, and individual turnover risk prediction"
+  - "Bayesian logistic regression modeling individual exit-risk probability"
+  - "Simulated-data notebook covering tenure, satisfaction, salary, and workload signals"
+  - "Threshold-based triage framing for reviewing higher-risk cases under uncertainty"
+  - "Interpretable feature-weight structure distinct from job-satisfaction scoring"
+architecture: "Applied Python and PyMC notebook guide combining synthetic data simulation, Bayesian logistic regression, and individual exit-risk probability scoring."
 challenges:
-  - "Choosing variables that truly explain employee exits"
-  - "Defining useful risk thresholds without too many false positives"
-  - "Keeping the model interpretable for HR"
-outcome: "A practical approach to prioritizing retention actions using probabilistic evidence instead of intuition"
+  - "Choosing work-context variables that plausibly relate to employee exits without overstating predictability"
+  - "Setting risk thresholds that balance early attention against excessive false positives"
+  - "Keeping posterior exit probabilities interpretable for HR review"
+outcome: "A simulated-data Bayesian modeling guide illustrating how to estimate individual turnover probability and reason about retention thresholds under uncertainty."
 ---
 
 ## Problem
 
-Employee turnover is often detected too late, using tools that are too rigid to capture uncertainty.
+Ad-hoc turnover reviews often react only after resignations happen, while deterministic scoring rules conceal how uncertain individual predictions really are. Exploring turnover modeling safely requires a transparent formulation that keeps uncertainty and threshold tradeoffs visible.
 
-## Approach
+## What Was Built
 
-I built a Bayesian model to estimate each employee's likelihood of leaving based on work-context variables.
+- **Simulated HR dataset & notebook guide (PyMC / Python):** Generates synthetic employee records across tenure, satisfaction, salary, and workload to demonstrate the full workflow without exposing personal data.
+- **Bayesian logistic exit-risk model:** Estimates individual departure probabilities with posterior uncertainty, distinct from standalone job-satisfaction scoring.
+- **Threshold interpretation:** Illustrates how risk cutoffs can prioritize retention review while keeping false-positive tradeoffs explicit.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The system makes it possible to detect turnover risk before the problem escalates and guide more informed retention actions.
+- **What this record covers:** An applied PyMC notebook description using simulated data and Bayesian logistic regression for individual exit-risk modeling.
+- **What is not attached publicly:** No public notebook file, repository, real organizational HR dataset, or validated retention-improvement metric is linked to this entry. Treat this write-up as a simulated-data modeling guide rather than a calibrated production HR predictor.
