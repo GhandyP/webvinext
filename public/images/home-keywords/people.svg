@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <rect x="1" y="1" width="638" height="358" rx="24" fill="#11111A" stroke="#343747" stroke-width="2"/>
+  <path d="M157 150H483" stroke="#67E8F9" stroke-width="3" stroke-linecap="round"/>
+  <path d="m466 137 17 13-17 13" stroke="#67E8F9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="150" r="53" fill="#1D1F2D" stroke="#67E8F9" stroke-width="3"/>
+  <circle cx="320" cy="150" r="53" fill="#1D1F2D" stroke="#8B5CF6" stroke-width="3"/>
+  <circle cx="514" cy="150" r="53" fill="#1D1F2D" stroke="#FB7185" stroke-width="3"/>
+  <circle cx="126" cy="132" r="12" stroke="#F5F7FB" stroke-width="3"/>
+  <path d="M101 177c3-18 12-27 25-27s22 9 25 27" stroke="#F5F7FB" stroke-width="3" stroke-linecap="round"/>
+  <path d="M300 134c6-8 14-12 23-12 15 0 26 10 26 23 0 9-5 15-13 19v11h-28v-13c-8-4-13-12-13-21 0-7 2-13 5-17Z" stroke="#F5F7FB" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M313 184h20m-17 10h14" stroke="#F5F7FB" stroke-width="3" stroke-linecap="round"/>
+  <path d="M514 117c-10-12-30-5-30 10 0 17 30 34 30 34s30-17 30-34c0-15-20-22-30-10Z" stroke="#F5F7FB" stroke-width="3" stroke-linejoin="round"/>
+  <text x="126" y="264" fill="#F5F7FB" font-family="sans-serif" font-size="21" text-anchor="middle">Needs</text>
+  <text x="320" y="264" fill="#F5F7FB" font-family="sans-serif" font-size="21" text-anchor="middle">Understanding</text>
+  <text x="514" y="264" fill="#F5F7FB" font-family="sans-serif" font-size="21" text-anchor="middle">Experience</text>
+  <text x="320" y="316" fill="#C6CEDE" font-family="sans-serif" font-size="17" text-anchor="middle">Connected signals, not separate assumptions</text>
+</svg>

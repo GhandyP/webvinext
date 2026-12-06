@@ -28,14 +28,18 @@ export default function HomePage() {
   const recentPosts = allPosts.slice(0, 3);
   const exampleProject = allProjects.find((project) => project.slug === "webvinext-site");
   const featuredProjects = allProjects
-    .filter((project) => project.featured && project.slug !== exampleProject?.slug)
+    .filter((project) =>
+      project.featured &&
+      project.slug !== exampleProject?.slug &&
+      project.slug !== "general-financial-risk-pymc"
+    )
     .slice(0, 3);
 
   return (
     <PageShell
       currentPath="/"
       title={SITE_NAME}
-      description="I bring different perspectives together to make complex problems clearer and build useful systems."
+      description="I connect people, business, and technology to make complex problems clearer."
     >
       <section id="working-example" className="home-evidence" aria-labelledby="working-example-title">
         <h2 id="working-example-title" className="home-section-title">A working example</h2>
@@ -110,7 +114,7 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="section-stack" aria-labelledby="ideas-title">
+      <section className="section-stack home-section--ruled" aria-labelledby="ideas-title">
         <div className="section-heading">
           <div>
             <h2 id="ideas-title" className="home-section-title">Ideas to think with</h2>
@@ -132,8 +136,8 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="home-conversation" aria-labelledby="conversation-title">
-        <div>
+      <section id="conversation" className="home-conversation" aria-labelledby="conversation-title">
+        <div className="home-conversation__copy">
           <h2 id="conversation-title" className="home-section-title">
             What are you trying to make sense of?
           </h2>
@@ -142,7 +146,10 @@ export default function HomePage() {
             Share what you want to understand, improve, or build.
           </p>
         </div>
-        <a className="button" href="https://x.com/Ghandyofmetal">Let’s talk</a>
+        <div className="home-conversation__action">
+          <a className="button" href="https://x.com/Ghandyofmetal">Let’s talk</a>
+          <p className="home-conversation__channel">Existing contact channel: X</p>
+        </div>
       </section>
     </PageShell>
   );
