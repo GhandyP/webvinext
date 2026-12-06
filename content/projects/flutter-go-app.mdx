@@ -1,6 +1,6 @@
 ---
 title: "Flutter + Go Application"
-description: "Full-stack application combining mobile frontend in Flutter with Go backend to demonstrate user experience integration with real systems."
+description: "Full-stack Flutter mobile client paired with a Go REST backend, exercised in a test environment with explicit API contracts."
 date: "2026-03-23T00:00:00.000Z"
 status: "completed"
 stack:
@@ -10,25 +10,29 @@ featured: true
 slug: "flutter-go-app"
 category: "fullstack"
 highlights:
-  - "Full-stack Flutter (frontend) + Go (backend) integration"
-  - "Functional product connecting user experience with real backend"
-  - "Developed and operational in test environment"
-  - "Demonstrates capacity to work across multiple system layers"
-architecture: "Mobile Flutter application consuming RESTful APIs developed in Go, with well-defined communication between frontend and backend layers"
+  - "Flutter mobile frontend consuming REST endpoints implemented in Go"
+  - "Explicit client-server API contracts separating UI state from backend logic"
+  - "Error handling and state synchronization designed for mobile network conditions"
+  - "Built and operated end to end in a test environment"
+architecture: "Flutter mobile application communicating over RESTful API contracts with a Go backend handling business logic and persistence."
 challenges:
-  - "Synchronizing states between mobile frontend and backend services"
-  - "Managing connectivity and error handling in mobile networks"
-  - "Establishing stable API contracts between frontend and backend teams"
-outcome: "Fully functional product demonstrating capacity to design and implement systems where user experience is backed by a robust, well-integrated backend"
+  - "Synchronizing client state cleanly between the Flutter UI and remote Go endpoints"
+  - "Handling intermittent mobile connectivity and backend errors gracefully"
+  - "Keeping REST API contracts stable across mobile and backend changes"
+outcome: "An end-to-end Flutter and Go REST integration verified in a test environment, connecting mobile UI state with backend business logic and storage."
 ---
+
 ## Problem
 
-Many projects have attractive frontends but weak backends, or vice versa. Clients need products where both user experience and backend functionality are well-integrated and reliable, especially in mobile applications that depend on remote services.
+Mobile applications break down quickly when frontend interfaces and backend services evolve without clear contracts or reliable error handling. Connecting a mobile client to remote services requires aligned state management, predictable REST boundaries, and resilient network handling across both layers.
 
-## Approach
+## What Was Built
 
-I developed a complete mobile application using Flutter for the frontend and Go for the backend, with clearly defined API contracts between both layers. The frontend consumes RESTful services from the backend to retrieve and send data, while the backend provides the business logic and storage necessary.
+- **Mobile client (Flutter):** Implements the user-facing mobile screens, client state synchronization, and network error handling against the remote service boundary.
+- **Backend service (Go):** Exposes RESTful endpoints responsible for business logic and data storage behind defined request/response contracts.
+- **End-to-end integration:** Connects both layers and operates in a test environment to exercise client-server flows across the stack.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The result is a functional mobile application that directly connects a polished user experience with a robust backend. This demonstrates capacity to work across the entire technology stack, from the user-facing interface to the services processing data behind the scenes.
+- **What this record covers:** The Flutter-to-Go REST architecture, state synchronization and connectivity constraints, and reported end-to-end operation in a test environment.
+- **What is not attached publicly:** No public repository, downloadable build, live demo, named end-user product flow, or automated test report is linked to this entry. Treat this write-up as a full-stack integration overview rather than a publicly inspectable production release.

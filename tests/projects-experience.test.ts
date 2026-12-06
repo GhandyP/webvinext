@@ -62,8 +62,10 @@ describe("Projects index Nocturnal Editorial handoff (T3)", () => {
     // Both Financial Risk PyMC URLs preserved and distinguished by real catalog evidence
     expect(indexSlice).toContain('href="/projects/finanzas-riesgo-pymc"');
     expect(indexSlice).toContain('href="/projects/general-financial-risk-pymc"');
-    expect(indexSlice).toContain("Validation and smoke tests");
-    expect(indexSlice).toContain("Loss histogram in Base64");
+    expect(indexSlice).toContain(
+      "Bayesian Value at Risk (VaR) estimation returning posterior loss distributions instead of single point values",
+    );
+    expect(indexSlice).toContain("Value at Risk with Bayesian inference");
 
     // Identical-highlight duplicate pair still distinguished by record slug cue
     expect(indexSlice).toContain('href="/projects/general-campaign-effectiveness-pymc"');

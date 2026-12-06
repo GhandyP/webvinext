@@ -1,6 +1,6 @@
 ---
 title: "WebVinext Platform"
-description: "The next iteration of my personal site: a content-driven portfolio rebuilt for Cloudflare Workers with a stronger editorial system and cleaner runtime boundaries."
+description: "Personal engineering portfolio built with Vinext, React App Router, and a build-time validated MDX content pipeline deployed to Cloudflare Workers."
 date: "2026-03-21T00:00:00.000Z"
 status: "active"
 stack:
@@ -13,26 +13,47 @@ repositoryUrl: "https://github.com/GhandyP/webvinext"
 slug: "webvinext-site"
 category: "fullstack"
 highlights:
-  - "Rebuilt personal site on Cloudflare Workers for better runtime alignment"
-  - "Implemented validated MDX content layer for structured publishing"
-  - "Strengthened editorial visual language and platform architecture integration"
-  - "Fixed Worker preview compatibility for reliable development workflow"
-architecture: "Vinext-based React App Router with MDX content generation, deployed to Cloudflare Workers with asset and image bindings"
+  - "Build-time MDX compilation into generated modules with Zod schema validation and duplicate-slug checks"
+  - "Cloudflare Workers runtime entry pairing Vinext App Router with ASSETS and IMAGES bindings"
+  - "Automated Vitest checks for content schemas, loaders, SEO config, and page accessibility"
+  - "Single public repository grounding architecture, content model, and deployment configuration"
+architecture: "Build-time MDX compiler (scripts/generate-mdx-content.mjs) generating eager .mjs modules validated by Zod loaders (lib/content/), served via Vinext React App Router through a Cloudflare Worker entry (worker/index.ts) with ASSETS and /_vinext/image optimization."
 challenges:
-  - "Aligning preview behavior with production Worker runtime"
-  - "Balancing content model structure with publishing flexibility"
-  - "Integrating visual design with platform architecture as a unified product surface"
-outcome: "Stronger base for ongoing writing, case studies, and product experiments with reliable preview/deploy workflow"
+  - "Keeping local preview and production Worker runtime behavior aligned across routing and image handling"
+  - "Enforcing strict frontmatter schemas and unique slugs without sacrificing fast Markdown authoring"
+  - "Balancing structured case-study metadata with readable long-form MDX content"
+outcome: "A publicly inspectable, test-verified personal site and publishing foundation on Cloudflare Workers with explicit separation between content compilation, schema validation, and Worker delivery."
 ---
 
 ## Problem
 
-The previous portfolio lacked a durable content model and did not communicate technical depth clearly enough. It acted more like a static brochure than a platform that reflects current engineering capability.
+A static portfolio brochure makes it hard to maintain growing technical writing and project records without schema drift, broken slugs, or runtime parsing overhead. The goal was to replace ad-hoc static pages with a reproducible publishing platform whose content contracts and Cloudflare Workers runtime boundaries can be verified automatically before deployment.
 
-## Approach
+The [previous Astro portfolio](/blog/lessons-from-astro-cloudflare-portfolio) established a static-first publishing workflow. The MDX source stays in Git; edits need a new build to reach readers, but the deployed Worker does not compile content on each request.
 
-I rebuilt the site around generated MDX modules instead of runtime frontmatter parsing, strengthened the editorial visual language, kept validation in the content layer for structured publishing, and fixed Worker preview compatibility to reduce platform friction.
+## What Was Built
 
-## Outcome
+**Approach:** Keep publishing and request handling separate by compiling content before serving it.
 
-The result is not just a nicer portfolio. It is a stronger base for ongoing writing, case studies, and future product experiments with a reliable preview/deploy workflow and clearer engineering narrative.
+- **Build-time MDX compilation (`scripts/generate-mdx-content.mjs`):** Parses frontmatter with `gray-matter`, compiles every file under `content/` using `@mdx-js/mdx`, and emits ready-to-import modules into `.generated/content/`.
+- **Schema-validated content layer (`lib/content/schema.ts`, `lib/content/loader.ts`):** Loads generated modules via `import.meta.glob`, validates every blog, project, and about record against strict Zod schemas, rejects duplicate slugs, filters draft blog entries, and enforces deterministic date-then-title sorting.
+- **Cloudflare Workers entrypoint (`worker/index.ts`):** Routes `/_vinext/image` requests through Vinext's `handleImageOptimization` backed by the `ASSETS` and `IMAGES` bindings, and delegates application routes to `vinext/server/app-router-entry`.
+- **Automated verification (`tests/`):** Runs TypeScript checking and Vitest suites covering schema edge cases, duplicate-slug guards, loader sorting, SEO metadata generation, and page accessibility landmarks.
+
+## Verifiable Evidence
+
+- **Public source:** The full implementation, content pipeline, Worker entrypoint, and test suite are inspectable in the [WebVinext repository](https://github.com/GhandyP/webvinext).
+- **Source references:** The [MDX generator](https://github.com/GhandyP/webvinext/blob/f4fbc4838fc817c9e4231230241150276d4dc5cc/scripts/generate-mdx-content.mjs) compiles the body and exports frontmatter; the [content loader](https://github.com/GhandyP/webvinext/blob/f4fbc4838fc817c9e4231230241150276d4dc5cc/lib/content/loader.ts) validates it, checks duplicate slugs, and filters blog drafts; and the [Worker entry](https://github.com/GhandyP/webvinext/blob/f4fbc4838fc817c9e4231230241150276d4dc5cc/worker/index.ts) handles image optimization separately from application routing.
+- **Pipeline checks:** Content generation, typechecking, unit tests, and Worker production builds run deterministically from the repository scripts before any deployment.
+
+## Reproduce the Local Checks
+
+1. Install the locked dependencies with `pnpm install --frozen-lockfile`.
+2. Run `node scripts/generate-mdx-content.mjs`, then `./node_modules/.bin/vp build`.
+3. Start `./node_modules/.bin/vp preview --host 127.0.0.1 --port 4173`. Check `/projects/webvinext-site`, `/blog/lessons-from-astro-cloudflare-portfolio`, `/robots.txt`, and `/sitemap.xml` against that local origin.
+
+## Scope and Limits
+
+This case study documents the platform architecture, content validation contract, and automated test coverage present in the repository. It does not claim external traffic growth, conversion numbers, or third-party latency benchmarks.
+
+This is a personal project, not a customer case or a performance benchmark. Local preview checks establish HTTP behavior on the local build; they do not establish live search indexing or CDN crawler access. For the broader portfolio, see [About Ghandy](/about).

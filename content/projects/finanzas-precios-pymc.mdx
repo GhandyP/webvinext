@@ -1,6 +1,6 @@
 ---
 title: "Price Optimization with PyMC"
-description: "Bayesian model for estimating elasticity, demand, and expected revenue to find more profitable prices."
+description: "Bayesian workflow using PyMC, FastAPI, and Flutter to estimate price-demand elasticity and compare expected-revenue scenarios."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,29 @@ featured: true
 slug: "finanzas-precios-pymc"
 category: "data"
 highlights:
-  - "Price-demand elasticity estimation"
-  - "Optimal price calculation by expected revenue"
-  - "FastAPI backend and Flutter client"
-  - "Useful tool for commercial decisions"
-architecture: "Integrated project with PyMC helper, FastAPI API, and Flutter app to explore price and revenue scenarios"
+  - "Bayesian estimation of the price-demand elasticity relationship with explicit parameter uncertainty"
+  - "Expected-revenue scenario evaluation across candidate price grids"
+  - "Three-layer PyMC helper, FastAPI service, and Flutter client architecture"
+  - "Traceable parameter and hyperparameter choices designed for pricing exploration"
+architecture: "Three-layer stack combining a PyMC Bayesian elasticity helper, a FastAPI backend exposing price-revenue scenario endpoints, and a Flutter interface for exploring candidate price points."
 challenges:
-  - "Connecting Bayesian inference with a usable interface"
-  - "Maintaining parameter and result traceability"
-  - "Choosing practical grids and hyperparameters for business"
-outcome: "A tool for testing prices in a more informed and less intuitive way"
+  - "Connecting Bayesian inference outputs to an interactive pricing exploration interface"
+  - "Maintaining traceability across model parameters, price grids, and returned scenarios"
+  - "Choosing practical candidate grids and hyperparameters suited to commercial pricing questions"
+outcome: "A structured pricing-exploration workflow for comparing expected-revenue scenarios under uncertainty rather than relying on intuition alone."
 ---
 
 ## Problem
 
-Setting prices without measuring elasticity risks losing revenue or demand due to uninformed decisions.
+Setting prices without estimating how demand responds to price changes makes it easy to misjudge revenue tradeoffs. Single-point heuristics hide uncertainty around elasticity and make scenario comparison difficult before rolling out a price change.
 
-## Approach
+## What Was Built
 
-I built a Bayesian workflow that estimates the price-sales relationship and returns the most profitable point.
+- **Bayesian elasticity layer (PyMC / Python):** Estimates the price-sales relationship as a probability distribution and evaluates expected revenue across candidate price grids.
+- **Service boundary (FastAPI):** Wraps the modeling helper behind structured API endpoints so candidate grids, parameters, and scenario outputs remain traceable.
+- **Exploration interface (Flutter):** Consumes the backend contract to visualize expected-revenue curves and inspect candidate price points before commercial changes.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The system enables price experimentation with expected revenue impact visualization before implementation.
+- **What this record covers:** The PyMC → FastAPI → Flutter pricing workflow, elasticity-to-expected-revenue scenario framing, and traceability constraints around grids and hyperparameters.
+- **What is not attached publicly:** No public repository, live demo, training dataset, or realized commercial revenue lift is linked to this entry. Treat this write-up as an architecture and modeling workflow description rather than a validated revenue benchmark.

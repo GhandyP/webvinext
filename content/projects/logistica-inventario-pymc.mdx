@@ -1,6 +1,6 @@
 ---
 title: "Inventory and Logistics with PyMC"
-description: "Bayesian model for demand, inventory, and logistics lead times focused on reducing stockouts and costs."
+description: "Applied PyMC Bayesian guide modeling probabilistic demand, inventory targets, and logistics lead-time variability for stock planning."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -11,26 +11,29 @@ featured: true
 slug: "logistica-inventario-pymc"
 category: "data"
 highlights:
-  - "Inventory optimization with probabilistic demand"
-  - "Applied to routes and delivery times"
-  - "Better planning under uncertainty"
-  - "Reduced stockouts and overstock"
-architecture: "Applied guide with Bayesian models for historical demand, optimal inventory estimation, and support for logistics operations"
+  - "Probabilistic demand modeling to inform stock levels instead of fixed averages"
+  - "Applied framing covering inventory targets, delivery lead times, and route variability"
+  - "Explicit uncertainty representation for balancing stockout and overstock tradeoffs"
+  - "Extensible guide structure designed to accommodate external operational factors"
+architecture: "Applied Bayesian guide in Python and PyMC modeling historical demand variability to derive inventory targets and support logistics lead-time planning."
 challenges:
-  - "Capturing demand variation without making the model too complex"
-  - "Translating predictions into actionable stock levels"
-  - "Incorporating external factors such as traffic or weather"
-outcome: "A foundation for better logistics decisions with less reliance on fixed averages"
+  - "Capturing real demand variation without making the model overly complex to maintain"
+  - "Translating posterior demand distributions into actionable stock-level thresholds"
+  - "Designing a structure that can incorporate external factors such as traffic or weather when data is available"
+outcome: "A probabilistic planning guide for deriving safety margins and stock levels under uncertainty rather than relying on static averages."
 ---
 
 ## Problem
 
-Logistics suffers when inventory and deliveries are planned with rigid assumptions instead of explicit uncertainty.
+Inventory and delivery planning breaks down when operational decisions rely on fixed averages that ignore demand swings and lead-time variability. Without explicit uncertainty ranges, planners struggle to weigh stockout risk against excess holding costs.
 
-## Approach
+## What Was Built
 
-I used PyMC to estimate demand and derive inventory levels that are more robust to real-world variability.
+- **Probabilistic demand formulation (PyMC / Python):** Models historical demand as a distribution so inventory planning reflects observed variability instead of single point estimates.
+- **Inventory and lead-time framing:** Translates modeled demand distributions into candidate stock targets and safety-margin guidelines for delivery and route operations.
+- **Extension guidance:** Documents how operational drivers such as traffic or weather could be layered into the Bayesian formulation as additional covariates.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The work helps reduce stockouts and plan operations with more safety margin.
+- **What this record covers:** An applied PyMC modeling guide for probabilistic demand, stock-level estimation, and logistics planning tradeoffs.
+- **What is not attached publicly:** No public notebook, repository, operational dataset, or verified stockout- or cost-reduction measurements are linked to this entry. Treat this write-up as a modeling and planning guide rather than a measured production logistics deployment.

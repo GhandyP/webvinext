@@ -1,6 +1,6 @@
 ---
 title: "Security Risks with PyMC"
-description: "Bayesian model for estimating breach probability and detecting suspicious events in network patterns."
+description: "Applied PyMC guide using Bayesian logistic regression on network traffic patterns to score event risk against configurable thresholds."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -11,26 +11,29 @@ featured: false
 slug: "ciberseguridad-riesgos-pymc"
 category: "security"
 highlights:
-  - "Probabilistic detection of malicious events"
-  - "Risk analysis with network variables"
-  - "Configurable threshold for high risk"
-  - "Foundation for prioritizing defenses"
-architecture: "Applied guide with Bayesian logistic regression on traffic patterns and high-risk observation classification"
+  - "Bayesian logistic regression estimating malicious-event probability from traffic variables"
+  - "Configurable high-risk probability threshold for triage prioritization"
+  - "Explicit uncertainty around risk scores to support security review"
+  - "Applied modeling guide focused on interpretable operational risk signals"
+architecture: "Applied Bayesian guide in Python and PyMC using logistic regression over network traffic features to estimate event probabilities and flag high-risk observations above a configurable threshold."
 challenges:
-  - "Capturing noisy signals without losing detection capability"
-  - "Reducing false positives and false negatives"
-  - "Explaining risk usefully for operations"
-outcome: "A more interpretable approach to prioritizing security events and evaluating risk with explicit uncertainty"
+  - "Working with noisy network traffic signals without masking anomalous patterns"
+  - "Balancing false-positive alert fatigue against missed suspicious events"
+  - "Presenting probabilistic risk scores clearly enough for operational triage"
+outcome: "An interpretable probabilistic framing for scoring suspicious network events and prioritizing review under explicit uncertainty."
 ---
 
 ## Problem
 
-Security needs to react to changing signals without relying solely on rigid rules.
+Static detection rules struggle when network traffic patterns shift and rarely communicate how confident an alert actually is. Security triage benefits from an interpretable way to express event probability and tune risk thresholds rather than treating every flag as binary certainty.
 
-## Approach
+## What Was Built
 
-I modeled malicious event probability with PyMC using traffic variables and network context.
+- **Bayesian logistic regression formulation (PyMC / Python):** Models the probability of malicious events from network traffic variables and contextual features.
+- **Configurable risk-threshold triage:** Flags high-risk observations once estimated event probability crosses an adjustable cutoff, making the tradeoff between sensitivity and alert volume explicit.
+- **Interpretability focus:** Frames posterior probabilities as review priorities so analysts can inspect uncertainty alongside the classification decision.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The model helps classify suspicious events and focus attention where risk is highest.
+- **What this record covers:** An applied PyMC guide demonstrating Bayesian logistic regression on network traffic features and threshold-based high-risk classification.
+- **What is not attached publicly:** No public repository, labeled intrusion dataset, ROC/PR metrics, false-positive benchmarks, or production SIEM integration is linked to this entry. Treat this write-up as a probabilistic security modeling guide rather than a validated detection engine.
