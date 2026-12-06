@@ -36,6 +36,9 @@ describe("ProjectCard title navigation", () => {
 
   it.each([
     "//example.com/demo",
+    "//example.invalid/demo",
+    "///example.invalid/demo",
+    "//EXAMPLE.INVALID:443/demo",
     "/\\example.com/demo",
     "/\n/example.com/demo",
     "https://example.com/demo",

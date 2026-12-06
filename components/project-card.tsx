@@ -11,7 +11,7 @@ interface ProjectCardProps {
 const INTERNAL_ORIGIN = "https://example.invalid";
 
 function isInternalSitePath(href: string): boolean {
-  if (!href.startsWith("/") || /[\u0000-\u001f\u007f\\]/.test(href)) {
+  if (!href.startsWith("/") || href.startsWith("//") || /[\u0000-\u001f\u007f\\]/.test(href)) {
     return false;
   }
 
