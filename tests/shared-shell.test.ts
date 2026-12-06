@@ -4,7 +4,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 
+import BlogIndexPage from "../app/blog/page";
 import HomePage from "../app/page";
+import ProjectsPage from "../app/projects/page";
 import { PageShell } from "../components/page-shell";
 import { ProjectCard } from "../components/project-card";
 import { SiteHeader } from "../components/site-header";
@@ -35,24 +37,35 @@ describe("T1 & T7 shared Nocturnal Editorial shell and Vinext Link navigation", 
   });
 
   it("uses vinext/shims/link for internal navigation while keeping native fragment and external anchors", async () => {
-    const [headerSrc, shellSrc, cardSrc, homeSrc] = await Promise.all([
+    const [headerSrc, shellSrc, cardSrc, projectsSrc, blogSrc, homeSrc] = await Promise.all([
       readFile(resolve(root, "components/site-header.tsx"), "utf8"),
       readFile(resolve(root, "components/page-shell.tsx"), "utf8"),
       readFile(resolve(root, "components/project-card.tsx"), "utf8"),
+      readFile(resolve(root, "app/projects/page.tsx"), "utf8"),
+      readFile(resolve(root, "app/blog/page.tsx"), "utf8"),
       readFile(resolve(root, "app/page.tsx"), "utf8"),
     ]);
 
     expect(headerSrc).toContain('from "vinext/shims/link"');
     expect(shellSrc).toContain('from "vinext/shims/link"');
     expect(cardSrc).toContain('from "vinext/shims/link"');
+    expect(projectsSrc).toContain('from "vinext/shims/link"');
+    expect(blogSrc).toContain('from "vinext/shims/link"');
     expect(homeSrc).toContain('import Link from "vinext/shims/link"');
     expect(homeSrc.match(/<Link\b[^>]*href=\{`\/projects\/\$\{exampleProject\.slug\}`\}[^>]*prefetch=\{false\}/g)).toHaveLength(2);
     expect(homeSrc.match(/<Link\b[^>]*href="\/projects"/g)).toHaveLength(2);
     expect(homeSrc).toMatch(/<Link\b[^>]*href="\/blog"/);
     expect(homeSrc).not.toMatch(/<a\b[^>]*href=(?:"\/|\{`\/)/);
     expect(homeSrc).toMatch(/<a\b[^>]*href=\{exampleProject\.repositoryUrl\}/);
+
+    // Dense index lists disable prefetch to protect initial load
     expect(cardSrc).toContain("prefetch={false}");
+    expect(projectsSrc).toContain("prefetch={false}");
+    expect(blogSrc).toContain("prefetch={false}");
+
+    // Native anchors preserved for fragment jumps and external links
     expect(shellSrc).toMatch(/<a\s+className="button"\s+href="#working-example"/);
+    expect(projectsSrc).toMatch(/<a\s+className="projects-secondary-link"\s+href="#project-index"/);
   });
 
   it("gives repeated project actions distinct accessible names without changing visible text", () => {
@@ -103,6 +116,12 @@ describe("T1 & T7 shared Nocturnal Editorial shell and Vinext Link navigation", 
     );
     expect(internalCard).toContain(`<h2 class="project-card__title"><a href="/projects/${sampleProject!.slug}"`);
     expect(externalCard).toContain('<h2 class="project-card__title"><a href="https://example.com/demo"');
+
+    const projectsHtml = renderToStaticMarkup(createElement(ProjectsPage));
+    const blogHtml = renderToStaticMarkup(createElement(BlogIndexPage));
+    expect(projectsHtml).toContain('href="/projects/webvinext-site"');
+    expect(projectsHtml).toContain('href="#project-index"');
+    expect(blogHtml).toContain('href="/blog/');
 
     const innerShell = renderToStaticMarkup(
       createElement(PageShell, {
