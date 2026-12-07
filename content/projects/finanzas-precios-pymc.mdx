@@ -1,22 +1,23 @@
 ---
 title: "Price Optimization with PyMC"
-description: "Bayesian workflow using PyMC, FastAPI, and Flutter to estimate price-demand elasticity and compare expected-revenue scenarios."
-date: "2026-03-27T00:00:00.000Z"
+description: "Bayesian workflow using PyMC, FastAPI, and a lightweight web interface to estimate price-demand elasticity and compare expected-revenue scenarios."
+date: "2026-09-24T00:00:00.000Z"
 status: "completed"
 stack:
   - python
   - pymc
   - fastapi
-  - flutter
+  - web-ui
 featured: true
+repositoryUrl: "https://github.com/GhandyP/price-optimization-pymc"
 slug: "finanzas-precios-pymc"
 category: "data"
 highlights:
   - "Bayesian estimation of the price-demand elasticity relationship with explicit parameter uncertainty"
   - "Expected-revenue scenario evaluation across candidate price grids"
-  - "Three-layer PyMC helper, FastAPI service, and Flutter client architecture"
+  - "Zero-build web UI served alongside FastAPI via a single uv command (`uv run price-opt`)"
   - "Traceable parameter and hyperparameter choices designed for pricing exploration"
-architecture: "Three-layer stack combining a PyMC Bayesian elasticity helper, a FastAPI backend exposing price-revenue scenario endpoints, and a Flutter interface for exploring candidate price points."
+architecture: "PyMC Bayesian demand-elasticity model exposed through FastAPI with an integrated zero-build web UI launched via `uv run price-opt` (superseding the earlier Flutter client draft)."
 challenges:
   - "Connecting Bayesian inference outputs to an interactive pricing exploration interface"
   - "Maintaining traceability across model parameters, price grids, and returned scenarios"
@@ -32,9 +33,9 @@ Setting prices without estimating how demand responds to price changes makes it 
 
 - **Bayesian elasticity layer (PyMC / Python):** Estimates the price-sales relationship as a probability distribution and evaluates expected revenue across candidate price grids.
 - **Service boundary (FastAPI):** Wraps the modeling helper behind structured API endpoints so candidate grids, parameters, and scenario outputs remain traceable.
-- **Exploration interface (Flutter):** Consumes the backend contract to visualize expected-revenue curves and inspect candidate price points before commercial changes.
+- **Exploration interface (Web UI):** Ships a built-in zero-build web interface served directly by FastAPI (`uv run price-opt`) to enter price-sales observations, inspect expected-revenue curves, and review credible intervals and MCMC convergence diagnostics (`R-hat`, `ESS`).
 
 ## Evidence and Interpretation Limits
 
-- **What this record covers:** The PyMC → FastAPI → Flutter pricing workflow, elasticity-to-expected-revenue scenario framing, and traceability constraints around grids and hyperparameters.
-- **What is not attached publicly:** No public repository, live demo, training dataset, or realized commercial revenue lift is linked to this entry. Treat this write-up as an architecture and modeling workflow description rather than a validated revenue benchmark.
+- **What this record covers:** The public repository ([GhandyP/price-optimization-pymc](https://github.com/GhandyP/price-optimization-pymc)), its PyMC → FastAPI → zero-build Web UI workflow, and sample-form elasticity/revenue inference with convergence reporting.
+- **What is not attached publicly:** No hosted live demo, production sales dataset, or realized commercial revenue lift is linked to this entry. Treat the README sample numbers as illustrative inference outputs rather than a validated revenue benchmark.
