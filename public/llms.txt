@@ -8,7 +8,7 @@ The canonical site is https://ghandy.dev. Project pages describe the work and li
 
 - [Home](https://ghandy.dev/): Start here for an overview of the site and its featured work.
 - [About Ghandy](https://ghandy.dev/about): Public profile, areas of practice, and contact links.
-- [Projects](https://ghandy.dev/projects): Portfolio of engineering and applied data projects.
+- [Projects](https://ghandy.dev/projects): Portfolio of engineering, applied Bayesian data, and deterministic Go/Google ADK agent systems with explicit human-review boundaries (including Survey and NPS Analysis Pipeline and Policy-Aware Complaint Management).
 - [WebVinext Platform](https://ghandy.dev/projects/webvinext-site): The portfolio itself, built with Vinext, MDX, and Cloudflare Workers.
 
 ## Technical writing

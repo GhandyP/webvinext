@@ -1,0 +1,42 @@
+---
+title: "Costrumbres — Graph Social Behavior Simulator"
+description: "Seeded Python graph-based social behavior simulator with plugin model architecture, YAML scenarios, HTML graph visualization, and SQLite persistence."
+date: "2026-07-11T00:00:00.000Z"
+status: "completed"
+stack:
+  - python
+  - networkx
+  - yaml
+  - sqlite
+  - cli
+featured: false
+repositoryUrl: "https://github.com/GhandyP/Costrumbres"
+slug: "costrumbres"
+category: "data"
+highlights:
+  - "Plugin-based scientific social-behavior simulator operating over graph structures with reproducible seeds"
+  - "Declarative YAML scenario validation, execution (`--ticks`), and template generation (`power_hierarchy`, `echo_chambers`, `conflict_dyad`)"
+  - "Interactive HTML graph visualization (`simulador viz graph`) plus optional Jupyter support via extras"
+  - "Built-in SQLite persistence CLI (`simulador db init`, `simulador db save`) for storing and inspecting scenarios"
+architecture: "Installable Python package exposing the `simulador` CLI over a plugin-extensible graph simulation core, YAML scenario loader/generator, optional visualization/Jupyter extras, and SQLite storage."
+challenges:
+  - "Structuring social-dynamics experiments so scenarios, seeds, and model plugins stay composable and reproducible"
+  - "Providing preset sociological topologies (power hierarchies, echo chambers, conflict dyads) alongside custom YAML definitions"
+  - "Keeping core simulation lightweight while supporting optional visualization and Jupyter workflows"
+outcome: "A reproducible CLI-driven graph simulation framework for defining, validating, running, visualizing, and persisting social-behavior scenarios."
+---
+
+## Problem
+
+Ad-hoc agent and graph simulations are hard to reproduce when network topologies, random seeds, and behavioral rules are buried in one-off scripts. Exploring group dynamics systematically requires validated scenario specs, pluggable behavioral models, and persistent experiment records.
+
+## What Was Built
+
+- **Scenario CLI (`simulador`):** Validates YAML scenarios (`validate`), runs multi-tick seeded simulations (`run --ticks`), lists registered behavioral plugins (`models`), and generates random or templated social topologies (`power_hierarchy`, `echo_chambers`, `conflict_dyad`).
+- **Visualization and optional extras:** Exports interactive HTML graph views (`simulador viz graph`) and packages optional `viz`, `jupyter`, and `all` pip extras.
+- **SQLite scenario store:** Includes CLI database commands (`simulador db init`, `simulador db save`) for persisting scenario definitions locally.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/Costrumbres](https://github.com/GhandyP/Costrumbres)), its Python CLI, plugin model architecture, YAML scenario templates, HTML graph export, and SQLite storage workflow.
+- **What is not attached publicly:** No hosted web demo, empirical human-subjects validation dataset, or peer-reviewed behavioral calibration is attached to this entry.

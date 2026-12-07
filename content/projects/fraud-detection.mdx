@@ -1,0 +1,42 @@
+---
+title: "Fraud Detection Portfolio Demo"
+description: "Educational fraud-scoring demo pairing a reproducible Python scikit-learn pipeline with a CLI, FastAPI inference boundary, and Astro TypeScript frontend."
+date: "2026-09-18T00:00:00.000Z"
+status: "completed"
+stack:
+  - python
+  - scikit-learn
+  - fastapi
+  - astro
+  - typescript
+featured: false
+repositoryUrl: "https://github.com/GhandyP/fraud-detection"
+slug: "fraud-detection"
+category: "data"
+highlights:
+  - "Reproducible Python ML core owning tabular validation, splitting, training, evaluation, and artifact persistence"
+  - "Explicit trust boundary: only FastAPI loads the trusted model artifact while the Astro frontend sends feature values"
+  - "Dedicated `fraud` CLI for local training, evaluation, and artifact operations alongside backend tests"
+  - "Transparent educational scope documenting artifact contracts without claiming production payment suitability"
+architecture: "Installable Python package (`src/fraud_detection/`) encapsulating ML core, CLI, and FastAPI inference runtime, separated cleanly from an Astro + TypeScript frontend (`frontend/`), config, and local untracked data/model directories."
+challenges:
+  - "Enforcing a strict runtime boundary so the browser client never receives or executes the serialized model artifact"
+  - "Keeping training, validation, and evaluation reproducible without checking raw datasets or trained binaries into git"
+  - "Documenting artifact trust boundaries and honest non-production limits clearly alongside runnable workflows"
+outcome: "A clean, inspectable end-to-end fraud-scoring portfolio demonstration covering ML packaging, API isolation, CLI tooling, and frontend integration."
+---
+
+## Problem
+
+Machine-learning portfolio demos frequently blend training scripts, model serialization, and web UI code into an unguarded notebook or app, hiding evaluation boundaries and artifact trust assumptions. Showing ML engineering clearly requires explicit separation between offline training, trusted server-side inference, and client presentation.
+
+## What Was Built
+
+- **Installable ML core and CLI (`src/fraud_detection/`):** Validates transaction-shaped tabular inputs, runs reproducible splits, training, and evaluation, persists a local inference artifact, and exposes local operations through the `fraud` CLI.
+- **FastAPI inference boundary:** Acts as the sole client-facing runtime that loads the trusted model artifact and serves predictions, backed by backend test coverage (`tests/`).
+- **Astro browser demo (`frontend/`):** TypeScript frontend that submits feature values to FastAPI without receiving or executing model artifacts, complemented by `docs/architecture.md` documenting data flow and trust boundaries.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/fraud-detection](https://github.com/GhandyP/fraud-detection)), its Python 3.11–3.13 ML/CLI/FastAPI package structure, Astro frontend separation, and documented artifact trust contract.
+- **What is not attached publicly:** Explicitly an educational portfolio demo—not intended for production payment decisions or high-impact automated scoring. Raw datasets (`data/`), trained binaries (`models/`), and any hosted live deployment are intentionally excluded.

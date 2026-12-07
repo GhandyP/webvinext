@@ -1,0 +1,43 @@
+---
+title: "Ciudad — 2.5D Petteia Web Game"
+description: "Two-player local 2.5D Petteia board game built with Vinext, React, TypeScript, and React Three Fiber over a pure, framework-free rules engine."
+date: "2026-09-17T00:00:00.000Z"
+status: "completed"
+stack:
+  - vinext
+  - react
+  - typescript
+  - threejs
+  - vitest
+  - playwright
+featured: false
+repositoryUrl: "https://github.com/GhandyP/Ciudad"
+slug: "ciudad-petteia"
+category: "fullstack"
+highlights:
+  - "Pure TypeScript Petteia rules engine (`src/game/`) decoupled completely from React and Three.js"
+  - "Procedural 2.5D board scene in React Three Fiber and Three.js (camera, lighting, shadows, and pieces)"
+  - "Versioned localStorage persistence (schema 2) with full undo history on an 8×8 orthogonal-capture board"
+  - "Verified with Vitest unit tests for rules/persistence and Playwright end-to-end Chromium browser tests"
+architecture: "Vinext App Router web application (`web/`) isolating pure TypeScript game rules and versioned `localStorage` state from a procedural React Three Fiber / Three.js 2.5D rendering layer."
+challenges:
+  - "Keeping orthogonal sliding moves, custodian blocking captures, win conditions, and undo history 100% pure and testable"
+  - "Synchronizing interactive 3D/2.5D Three.js board state cleanly with React state and versioned browser persistence"
+  - "Covering both deterministic game logic and real Chromium interaction with Vitest and Playwright"
+outcome: "A web rewrite of Petteia demonstrating strict rules-engine separation, procedural 2.5D rendering on Vinext, and automated unit plus E2E browser testing."
+---
+
+## Problem
+
+Browser board games often tangle game rules, rendering code, and persistence inside UI components, making edge-case capture logic and undo history fragile to test. Rewriting Petteia from Flutter to the web required isolating the entire rule set from 3D rendering concerns.
+
+## What Was Built
+
+- **Pure rules engine (`web/src/game/`):** Implements the 8×8 Petteia MVP ruleset (starting rows, orthogonal sliding without jumping, custodian capture of contiguous enemy segments flanked by friendly pieces, win/surrender conditions) with zero React or Three.js dependencies.
+- **Procedural 2.5D rendering:** Uses Vinext App Router, React, TypeScript, and React Three Fiber / Three.js to render the board, pieces, camera, lighting, and shadows.
+- **Persistence and automated tests:** Stores games locally using versioned `localStorage` (schema 2) with undo history, backed by Vitest unit tests, Playwright Chromium E2E tests, and ESLint checks.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/Ciudad](https://github.com/GhandyP/Ciudad)), its Vinext + React Three Fiber stack, pure rules engine separation, schema-2 local persistence, and Vitest/Playwright test setup.
+- **What is not attached publicly:** Local two-player game only—no online multiplayer backend, AI opponent benchmark, or hosted public URL is attached to this entry.
