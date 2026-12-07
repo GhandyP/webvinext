@@ -1,0 +1,41 @@
+---
+title: "Policy-Aware Complaint Management (ADK Go)"
+description: "Hexagonal Go complaint-handling system on Google ADK v2.2.0 enforcing pre- and post-draft policy guardrails and anti-TOCTOU human approval gates."
+date: "2026-12-05T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - hexagonal-architecture
+featured: true
+repositoryUrl: "https://github.com/GhandyP/adk-go-complaint-management"
+slug: "adk-go-complaint-management"
+category: "ai"
+highlights:
+  - "Hexagonal Go architecture running deterministic policy guardrails both before and after LLM drafting"
+  - "Canonical SHA-256 DraftHash binding human approval against time-of-check to time-of-use (TOCTOU) drift"
+  - "Post-draft citation and remedy verifier blocking unsupported promises against versioned policies"
+  - "100% offline fixture and approval-gate test suite requiring no live GOOGLE_API_KEY"
+architecture: "Standalone Go module (ADK Go v2.2.0) structured with Hexagonal ports and adapters across internal/domain, internal/policy, and internal/service, backed by versioned billing, outage, and privacy policy fixtures."
+challenges:
+  - "Stopping language models from offering unauthorized refunds, credits, or commitments outside written policy"
+  - "Ensuring an approved complaint reply cannot silently change between human review and dry-run dispatch"
+  - "Testing edge-case and sensitive complaint flows deterministically without live model dependencies"
+outcome: "A human-owned complaint drafting architecture where deterministic Go policy checks and canonical draft hashing govern every response before dry-run sending."
+---
+
+## Problem
+
+Customer complaints combine legal, billing, and privacy sensitivity where an unconstrained LLM can easily invent remedies, cite outdated terms, or send unreviewed commitments. Safe automation must keep case ownership human and enforce policy limits deterministically around drafting.
+
+## What Was Built
+
+- **Hexagonal domain and hash binding (`internal/domain/`):** Defines typed complaint contracts, input validation, and a canonical SHA-256 `DraftHash` to prevent TOCTOU drift between approval and send.
+- **Deterministic policy verification (`internal/policy/`):** Applies pre-draft guardrails and post-draft citation and remedy verification against versioned billing, service-outage, and privacy policies (`testdata/policies.json`).
+- **ADK Go launcher and offline CLI (`main.go`, `internal/service/`):** Exposes both the ADK Go v2.2.0 composition root and an offline `--case` CLI, covered by end-to-end fixture and approval-gate integration tests across 8 deterministic scenarios (`testdata/complaints.json`).
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/adk-go-complaint-management](https://github.com/GhandyP/adk-go-complaint-management)), its Hexagonal Go layout, SHA-256 draft approval guardrails, versioned policy fixtures, and offline integration test structure.
+- **What is not attached publicly:** No hosted live service, production CRM/ticketing integration, or real customer complaint logs are linked; sending remains dry-run behind human approval.
