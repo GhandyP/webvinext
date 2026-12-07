@@ -1,0 +1,41 @@
+---
+title: "Owned-Document Research Agent (ADK Go)"
+description: "Go 1.26 and Google ADK v2 research system enforcing document permissions before model access, attaching rune-offset quotes to every claim, and surfacing source conflicts."
+date: "2026-10-14T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - security
+featured: false
+repositoryUrl: "https://github.com/GhandyP/owned-document-research"
+slug: "owned-document-research"
+category: "ai"
+highlights:
+  - "Pre-model permission filtering making restricted documents indistinguishable from absent ones"
+  - "Every research claim carries verified verbatim quotes with rune offsets into a named document version"
+  - "Reports conflicting passages and evidence gaps explicitly instead of averaging disagreements away"
+  - "Runs offline over a bundled corpus with deterministic rules (`go run . demo`) and gates publishing on human approval"
+architecture: "Go 1.26 + Google ADK Go v2 research pipeline enforcing access control prior to retrieval/prompt construction, verifying rune-offset citations per document version, surfacing conflicts/gaps, and gating publication on attributable human approval."
+challenges:
+  - "Preventing restricted passages from leaking into model context or existence signals"
+  - "Ensuring every claim maps back to verifiable character/rune spans in a specific document version"
+  - "Keeping conflicting internal evidence visible rather than letting an LLM smooth over contradictions"
+outcome: "A security- and traceability-first document research implementation showing how pre-model authorization and offset-verified quotes make internal research auditable."
+---
+
+## Problem
+
+Internal RAG and research assistants frequently suffer from two structural failures: plausible-sounding answers whose exact source sentence cannot be verified, and permission leaks where restricted documents still influence model output. Trustworthy document research requires enforcing access control and citation offsets structurally in code.
+
+## What Was Built
+
+- **Pre-model permission isolation:** Filters documents strictly before model access so any restricted reference is indistinguishable from an absent document.
+- **Versioned rune-offset grounding and conflict reporting:** Attaches verified quotes with rune offsets into named document versions to every claim and explicitly surfaces source disagreements and evidence gaps instead of smoothing them away.
+- **Offline deterministic demo and human publishing gate:** Runs with zero credentials via `go run . demo` over a bundled corpus and blocks any publication without attributable human approval.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/owned-document-research](https://github.com/GhandyP/owned-document-research)), its Go 1.26 + ADK Go v2 permission boundary, rune-offset citation contract, conflict reporting, and offline deterministic demo.
+- **What is not attached publicly:** The live model/connector path is explicitly unverified in the README; no hosted search portal, enterprise document store, or live retrieval latency benchmark is attached.

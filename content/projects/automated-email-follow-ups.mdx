@@ -1,0 +1,41 @@
+---
+title: "Automated Email Follow-Ups (ADK Go)"
+description: "Go and Google ADK agent that drafts Gmail follow-ups and proposes Calendar review reminders behind two separate, default-deny human approval gates."
+date: "2026-10-13T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - oauth
+featured: false
+repositoryUrl: "https://github.com/GhandyP/automated-email-follow-ups"
+slug: "automated-email-follow-ups"
+category: "ai"
+highlights:
+  - "Pure, I/O-free Go rules decide whether a follow-up is allowed before drafting begins"
+  - "Two completely independent, default-deny human approval records: one for Calendar reminder creation, one for Gmail sending"
+  - "Neither approval authorizes the other—demonstrated offline via stubbed gateways"
+  - "CLI supports ADK console, offline demo, config validation, and OAuth setup (`cmd/followups`)"
+architecture: "Go + Google ADK CLI (`cmd/followups`, `internal/agent`) separating pure follow-up eligibility rules and LLM drafting from two isolated, approval-record-gated external action boundaries (Google Calendar and Gmail)."
+challenges:
+  - "Putting an AI drafting assistant in front of irreversible external communication without granting autonomous send authority"
+  - "Enforcing strict scope separation so approving a Calendar review reminder can never unlock Gmail dispatch"
+  - "Keeping eligibility rules pure and offline-testable alongside OAuth configuration flows"
+outcome: "A clear Go engineering reference showing how dual default-deny approval boundaries keep irreversible email and calendar actions strictly human-owned."
+---
+
+## Problem
+
+Connecting an AI assistant to email and calendar APIs creates high blast radius if a single broad approval—or autonomous model decision—can trigger external messages. Safe workflow automation must let the agent prepare drafts while keeping every irreversible side effect behind its own explicit approval.
+
+## What Was Built
+
+- **Pure eligibility rules and drafting:** Evaluates whether a thread permits a follow-up using pure Go functions with no I/O (proven in unit tests), then lets the ADK Go agent draft the reply and propose a business-hours review slot before stopping.
+- **Dual default-deny approval gates:** Requires two separate approval records—each naming the action, approver, and timestamp—one to create a Google Calendar review reminder and a distinct one to send via Gmail, with offline gateways proving neither approval authorizes the other.
+- **Operational CLI (`cmd/followups`):** Provides ADK console, offline demo, configuration verification, and OAuth workflows in one self-contained Go module.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/automated-email-follow-ups](https://github.com/GhandyP/automated-email-follow-ups)), its pure-function eligibility rules, dual isolated approval gates, and offline gateway demonstration.
+- **What is not attached publicly:** No hosted SaaS deployment, live corporate mailbox integration, or production email-response telemetry is attached to this entry.
