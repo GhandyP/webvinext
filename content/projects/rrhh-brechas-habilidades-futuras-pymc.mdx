@@ -1,6 +1,6 @@
 ---
 title: "Future Skill Gaps with PyMC"
-description: "Bayesian analysis to estimate future skill gaps and anticipate talent needs."
+description: "Bayesian workforce-planning workflow using PyMC, FastAPI, and Flutter to estimate per-employee skill gaps, probabilities, and convergence diagnostics."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,30 @@ featured: true
 slug: "rrhh-brechas-habilidades-futuras-pymc"
 category: "data"
 highlights:
-  - "Skill gap estimation"
-  - "Risk diagnosis and development focus"
-  - "Probabilities and convergence metrics"
-  - "Useful for workforce planning"
-architecture: "Bayesian model for comparing current skills with future requirements and returning gaps by employee"
+  - "Bayesian estimation of per-employee distance between observed and future required skills"
+  - "Risk diagnosis reporting gap probabilities alongside sampling convergence metrics"
+  - "FastAPI and Flutter workflow structured to expose skill-gap views for talent planning"
+  - "Probabilistic decision-support framing for upskilling, reskilling, and hiring priorities"
+architecture: "Three-layer stack: a PyMC Bayesian skill-gap model computing per-employee gap probabilities and convergence diagnostics, a FastAPI backend, and a Flutter visualization client."
 challenges:
-  - "Converting future goals into clear thresholds"
-  - "Maintaining sampling stability"
-  - "Making the output operational for talent teams"
-outcome: "A tool for planning development and hiring before shortages appear"
+  - "Translating future capability targets into explicit, measurable modeling thresholds"
+  - "Maintaining MCMC sampling stability and verifying convergence diagnostics across cohorts"
+  - "Presenting probabilistic gap estimates in an operational format for talent teams"
+outcome: "A probabilistic workforce-planning workflow structured to surface potential skill shortages and uncertainty before capability gaps disrupt delivery."
 ---
 
 ## Problem
 
-Skill needs change quickly, and teams need to see gaps before they fall short.
+Technical and operational skill requirements evolve faster than annual review cycles. Without a structured way to compare current capability profiles against future target thresholds, talent teams often discover critical skill shortages reactively.
 
-## Approach
+## What Was Built
 
-I modeled observed and required skills to estimate the distance between the current state and the future.
+- **Bayesian skill-gap model (PyMC / Python):** Modeled observed versus required capability levels to estimate per-employee skill gaps and associated exceedance probabilities rather than flat gap scores.
+- **Diagnostics and service boundary (FastAPI):** Exposed structured per-employee gap estimates together with convergence metrics so sampling health stays visible alongside model outputs.
+- **Workforce planning view (Flutter):** Paired the backend contract with a frontend view designed to inspect capability gaps when planning upskilling, reskilling, and hiring priorities.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The analysis supports upskilling, reskilling, and hiring decisions.
+- **What this record covers:** The Bayesian modeling workflow (PyMC → FastAPI → Flutter), per-employee gap probability and convergence-metric framing, and threshold-definition challenges.
+- **What is not attached publicly:** No public source repository, live demo, employee capability dataset, convergence trace logs, or measured hiring/upskilling outcomes are linked to this entry. Treat this write-up as a modeling workflow case study rather than an audited HR deployment.
+- **Companion URL:** Also referenced via the preserved companion slug [/projects/general-future-skill-gap-pymc](/projects/general-future-skill-gap-pymc).

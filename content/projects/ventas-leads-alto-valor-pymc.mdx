@@ -1,6 +1,6 @@
 ---
 title: "High-Value Leads with PyMC"
-description: "Bayesian model for prioritizing leads by conversion probability and commercial response."
+description: "Bayesian lead-scoring workflow using PyMC, FastAPI, and Flutter to prioritize opportunities by estimated conversion probability and interaction response."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,30 @@ featured: false
 slug: "ventas-leads-alto-valor-pymc"
 category: "data"
 highlights:
-  - "Lead scoring by conversion probability"
-  - "Priority based on interaction and response"
-  - "Clear, stable manual API contract"
-  - "Useful for commercial teams"
-architecture: "FastAPI API backed by a PyMC prioritization model with a Flutter app for viewing scores and distribution"
+  - "Bayesian lead-scoring workflow estimating conversion probability from interaction and response signals"
+  - "Explicit, stable FastAPI contract designed for predictable manual and app-driven scoring requests"
+  - "Flutter client displaying individual lead scores alongside score distributions"
+  - "Decision-support design aimed at replacing ad-hoc intuition with transparent probabilistic ranking"
+architecture: "Three-layer stack: a PyMC Bayesian prioritization model, a FastAPI service exposing a stable scoring contract, and a Flutter frontend displaying lead scores and distributions."
 challenges:
-  - "Separating real signals from commercial noise"
-  - "Making scores interpretable for sales teams"
-  - "Maintaining backend-frontend synchronization"
-outcome: "A more consistent approach to focusing efforts on higher-value leads"
+  - "Separating meaningful conversion signals from noisy commercial interaction records"
+  - "Presenting probabilistic lead scores in terms commercial teams can interpret without black-box confusion"
+  - "Keeping the FastAPI contract and Flutter visualization synchronized across schema changes"
+outcome: "A structured probabilistic lead-prioritization workflow designed to help commercial teams inspect conversion-probability distributions rather than relying solely on intuition."
 ---
 
 ## Problem
 
-Not all leads deserve the same effort, and prioritization should rely on better criteria than intuition.
+Commercial teams rarely have capacity to pursue every inbound or outbound lead with the same intensity, yet ad-hoc prioritization makes it hard to tell which interaction signals genuinely indicate higher conversion likelihood.
 
-## Approach
+## What Was Built
 
-I modeled conversion probability with PyMC and exposed it through a scoring app.
+- **Bayesian scoring layer (PyMC / Python):** Modeled lead conversion probability from interaction and response inputs so prioritization reflects probabilistic estimates rather than fixed heuristic points.
+- **Stable scoring API (FastAPI):** Exposed an explicit, predictable scoring contract separating model execution from client presentation.
+- **Score and distribution view (Flutter):** Built a client interface to inspect both individual lead rankings and the broader distribution of scores across a pipeline.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The workflow helps focus sales efforts on opportunities with greater potential.
+- **What this record covers:** The probabilistic scoring architecture (PyMC → FastAPI → Flutter), API contract stability goals, and interpretability tradeoffs for commercial workflows.
+- **What is not attached publicly:** No public source repository, live demo, CRM dataset, calibration curve, or measured sales conversion lift is linked to this entry. Treat this write-up as a modeling workflow case study rather than an audited commercial performance result.
+- **Companion URL:** Also referenced via the preserved companion slug [/projects/general-high-value-leads-pymc](/projects/general-high-value-leads-pymc).
