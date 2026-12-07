@@ -1,0 +1,41 @@
+---
+title: "HR Stimuli & Incentives Manager (Go + SQLite)"
+description: "Single-operator Go and SQLite web application combining MAP profiles with the Fogg behavior model (B = M × A × P) for employee reviews and calibrated incentives."
+date: "2026-09-17T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - sqlite
+  - docker
+  - html-templates
+featured: false
+repositoryUrl: "https://github.com/GhandyP/gestor-rh-estimulos-incentivos"
+slug: "gestor-rh-estimulos-incentivos"
+category: "fullstack"
+highlights:
+  - "Combines MAP profiles with the Fogg behavior model (B = M × A × P) to manage employee reviews, nudges, and incentives"
+  - "Deliberately scoped single-operator, single-instance architecture backed by embedded SQLite with zero external DB setup"
+  - "Explicit focus on data integrity, operator security, deterministic template rendering, and health-check smoke tests"
+  - "Reproducible local (`go run ./cmd/server`) and Docker Compose execution paths"
+architecture: "Single-binary Go 1.26 web application (`cmd/server`) with deterministic server-side HTML templates, embedded SQLite persistence, health checks, and optional Docker Compose deployment."
+challenges:
+  - "Delivering a complete stateful HR behavioral-intervention workflow without over-engineering enterprise scaffolding"
+  - "Maintaining clear security and integrity guarantees within a single-operator SQLite deployment model"
+  - "Keeping local HTTP demo setup and containerized execution straightforward and reproducible"
+outcome: "A disciplined, honestly scoped Go + SQLite web application showing how small stateful operational tools can prioritize integrity, clarity, and predictable delivery."
+---
+
+## Problem
+
+Small internal HR tools are often either fragile spreadsheets or overbuilt multi-tenant platforms that carry unnecessary operational overhead. Managing employee behavioral incentives cleanly requires structured modeling, strong data integrity, and explicit architectural scope boundaries.
+
+## What Was Built
+
+- **Behavioral intervention workflow:** Pairs MAP profiles with the Fogg behavior model (`B = M × A × P`) so an operator can review employees, organize incentives and nudges, and apply calibrated stimuli in one stateful web interface.
+- **Single-operator Go + SQLite runtime (`cmd/server`):** Built with Go 1.26 and embedded SQLite (no external database required), emphasizing deterministic server-rendered templates, operator security, data integrity, and health checks.
+- **Reproducible local and container startup:** Provides documented `.env.example` local execution (`go run ./cmd/server`) alongside an optional Docker Compose container path and `curl` health-check smoke verification.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/gestor-rh-estimulos-incentivos](https://github.com/GhandyP/gestor-rh-estimulos-incentivos)), its Go/SQLite design, MAP + Fogg framing, and explicit single-operator scope.
+- **What is not attached publicly:** Intentionally excludes SSO, multi-tenant isolation, multi-role RBAC, and external HRIS integrations; no hosted live demo or real employee dataset is attached.

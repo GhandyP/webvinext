@@ -1,0 +1,41 @@
+---
+title: "Environmental Impact Analysis with Gemma 4"
+description: "Multimodal environmental impact image-assessment project pairing local and Kaggle-ready Gemma 4 Python notebooks with a Go REST API and bilingual web UI."
+date: "2026-09-19T00:00:00.000Z"
+status: "completed"
+stack:
+  - python
+  - gemma-4
+  - jupyter
+  - go
+  - multimodal-ai
+featured: false
+repositoryUrl: "https://github.com/GhandyP/environmental-impact-gemma4"
+slug: "environmental-impact-gemma4"
+category: "ai"
+highlights:
+  - "Local GPU and Kaggle-ready Jupyter notebooks for multimodal visual environmental impact assessment"
+  - "Defaults to google/gemma-4-12B-it with automatic fallback to google/gemma-4-E4B-it on smaller GPUs"
+  - "Companion Go REST API and bilingual web UI (`service/`) supporting hybrid local Gemma, Gemini, or mock routing"
+  - "Reproducible reference asset (`assets/alfred_palmer_smokestacks.jpg`) and MIT-licensed notebooks and code"
+architecture: "Dual-surface AI workflow combining Python 3.12 / Transformers Gemma 4 multimodal notebooks (local + Kaggle) with a Go HTTP service (`service/`) exposing a bilingual web interface and hybrid local Gemma / Gemini / mock backend routing."
+challenges:
+  - "Supporting multimodal Gemma 4 inference across both full GPUs and constrained Kaggle runtime environments"
+  - "Bridging notebook experimentation into a runnable bilingual web application with testable mock fallback"
+  - "Keeping visual assessment demos reproducible with an included reference image and explicit model requirements"
+outcome: "An accessible, MIT-licensed multimodal showcase taking Gemma 4 visual environmental assessment from Kaggle-ready notebooks to a bilingual Go web service."
+---
+
+## Problem
+
+Open multimodal models are often demonstrated only in brittle notebooks tied to high-end GPUs, making it hard to reproduce visual analysis on smaller environments or explore the same workflow through a clean web interface.
+
+## What Was Built
+
+- **Local and Kaggle-ready Gemma 4 notebooks:** Ships `environmental-impact-analysis-for-everyone-gemma4.ipynb` for local GPU runs (`google/gemma-4-12B-it`) and a Kaggle-ready notebook with an embedded reference image (`assets/alfred_palmer_smokestacks.jpg`) plus automatic fallback to `google/gemma-4-E4B-it` when GPU memory is constrained.
+- **Go API and bilingual web UI (`service/`):** Implements a Go REST API and bilingual web interface for the same image-to-assessment pipeline, supporting hybrid routing across local Gemma, Gemini, or mock backends.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public MIT-licensed repository ([GhandyP/environmental-impact-gemma4](https://github.com/GhandyP/environmental-impact-gemma4)), its two Gemma 4 notebooks, GPU model fallback strategy, and Go bilingual web service.
+- **What is not attached publicly:** No hosted public web endpoint, formal environmental-audit accuracy benchmark, or regulatory compliance validation is attached to this entry.

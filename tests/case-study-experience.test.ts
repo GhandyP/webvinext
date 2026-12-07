@@ -65,19 +65,23 @@ describe("Case study Nocturnal Editorial handoff (T4)", () => {
     expect(markup).toContain("Return home");
   });
 
-  it("renders non-WebVinext case studies without the WebVinext figure and retains repository fallback", () => {
-    const markup = renderCaseStudy("finanzas-riesgo-pymc");
+  it("renders non-WebVinext case studies without the WebVinext figure, shows linked repos, and retains repository fallback", () => {
+    const linkedMarkup = renderCaseStudy("finanzas-riesgo-pymc");
 
-    expect(markup).toContain("Project detail");
-    expect(markup).toMatch(/<h1\b[^>]*>Financial Risk with PyMC<\/h1>/);
-    expect(markup).not.toContain("/images/webvinext-flow.svg");
-    expect(markup).toContain('id="case-story"');
-    expect(markup).toContain('aria-label="Project facts"');
-    expect(markup.indexOf('aria-label="Project facts"')).toBeGreaterThan(
-      markup.indexOf('id="case-story"'),
+    expect(linkedMarkup).toContain("Project detail");
+    expect(linkedMarkup).toMatch(/<h1\b[^>]*>Financial Risk with PyMC<\/h1>/);
+    expect(linkedMarkup).not.toContain("/images/webvinext-flow.svg");
+    expect(linkedMarkup).toContain('id="case-story"');
+    expect(linkedMarkup).toContain('aria-label="Project facts"');
+    expect(linkedMarkup.indexOf('aria-label="Project facts"')).toBeGreaterThan(
+      linkedMarkup.indexOf('id="case-story"'),
     );
-    expect(markup).toContain("No public repository or demo link is published for this project yet.");
-    expect(markup).toContain('href="/projects"');
+    expect(linkedMarkup).toContain("https://github.com/GhandyP/bayesian-financial-risk-analyzer");
+    expect(linkedMarkup).toContain('href="/projects"');
+
+    const unlinkedMarkup = renderCaseStudy("microservicios-go");
+    expect(unlinkedMarkup).not.toContain("/images/webvinext-flow.svg");
+    expect(unlinkedMarkup).toContain("No public repository or demo link is published for this project yet.");
   });
 
   it("styles the Case Study editorial layout using design/system.md tokens and a ~65ch reading measure", async () => {

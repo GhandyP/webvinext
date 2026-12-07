@@ -1,0 +1,41 @@
+---
+title: "LITIUM Offline Android Demo (Kotlin)"
+description: "Unofficial offline Android portfolio demo built with Kotlin and Jetpack Compose, modeling invoice payment flows and adaptive phone/tablet layouts with synthetic data."
+date: "2026-12-06T00:00:00.000Z"
+status: "completed"
+stack:
+  - kotlin
+  - jetpack-compose
+  - android
+  - gradle
+featured: false
+repositoryUrl: "https://github.com/GhandyP/litium-kotlin"
+slug: "litium-kotlin"
+category: "fullstack"
+highlights:
+  - "Independent offline Jetpack Compose demo inspired by public telecom app flows using synthetic data only"
+  - "Interactive Litium Pay invoice selection and payment simulation without external network calls or real payments"
+  - "Explicit unavailable states for disabled flows (contracts, ticket status, advance payments) instead of dead buttons"
+  - "Pinned modern Android toolchain (Gradle 9.4.1, AGP 9.2.0, Compose 2.2.10) targeting API 26 through API 36"
+architecture: "Single-app Kotlin and Jetpack Compose Android client targeting API 26–36 across compact phone and expanded tablet layouts, backed entirely by local synthetic fixtures with zero external service calls."
+challenges:
+  - "Designing realistic multi-screen customer flows offline while keeping clear boundaries around simulated actions"
+  - "Handling intentionally unsupported sections with honest unavailable states rather than broken placeholders"
+  - "Maintaining a reproducible modern Gradle/AGP/Compose build targeting both phone and tablet form factors"
+outcome: "A clean, transparent Kotlin and Jetpack Compose Android portfolio demonstration showcasing screen architecture, offline simulation, and adaptive layout readiness."
+---
+
+## Problem
+
+Mobile UI portfolio demos often hardcode brittle mock screens or imply live backend integrations that do not exist. Demonstrating real Android and Jetpack Compose architecture cleanly requires an honest offline boundary where every interactive flow, unavailable state, and synthetic dataset is explicit.
+
+## What Was Built
+
+- **Simulated payment and service flows:** Implements **Inicio → Litium Pay** invoice selection, total inspection, and payment simulation without making real payments, alongside offline **Notificaciones**, **Litium Express**, and **Atención al cliente** views.
+- **Explicit unavailable states and offline views:** Surfaces deliberate unavailable states for **Mis contratos**, ticket status, and advance payments, plus an illustrative offline **Litium Zone** map and synthetic profile without location tracking or real accounts.
+- **Pinned Android toolchain:** Built in Kotlin with JDK 17, Android SDK Platform 36, Gradle 9.4.1, Android Gradle Plugin 9.2.0, and Compose compiler plugin 2.2.10, supporting API 26+ and targeting API 36 for compact phone and expanded tablet form factors.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/litium-kotlin](https://github.com/GhandyP/litium-kotlin)), its Kotlin/Jetpack Compose offline demo screens, synthetic data boundary, and pinned Android build configuration.
+- **What is not attached publicly:** Not an official LITIUM application; no signed APK, Play Store listing, live backend connection, or instrumented physical-device test pass is claimed or attached.
