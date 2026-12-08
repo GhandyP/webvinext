@@ -7,6 +7,11 @@ dist/
 .nuxt/
 .sisyphus/
 
+# Vinext route types and build cache
+/.next/
+/.vinext/
+/next-env.d.ts
+
 # Cloudflare Wrangler (Worker local dev)
 .wrangler/
 

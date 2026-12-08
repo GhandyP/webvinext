@@ -1,0 +1,41 @@
+---
+title: "Policy-Versioned Content Moderation (ADK Go)"
+description: "Go and Google ADK v2 content-moderation workbench enforcing versioned policies (v1.0/v2.0), immutable decision logs, appeals, and human approval before dry-run enforcement."
+date: "2026-11-30T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - trust-and-safety
+featured: false
+repositoryUrl: "https://github.com/GhandyP/content-moderation"
+slug: "content-moderation"
+category: "ai"
+highlights:
+  - "Versioned deterministic policy rules (`v1.0`, `v2.0`) handling quotation, negation, and threshold routing to human review"
+  - "Append-only immutable decision store, FIFO moderation queue, privacy-minimized hashed user signals, and appeals workflow"
+  - "Dual launcher offering a Go Web Workbench (`serve`) alongside ADK Go v2 (`web`, `console`) with Gemini or deterministic fallback"
+  - "Strict human-approval gate required before any dry-run enforcement (`remove_content`, `suspend_user`, `notify_user`)"
+architecture: "Modular Go + ADK Go v2 system (`main.go`, `agent.go`, `schema.go`, `policy.go`, `internal/contract/`, `adapters/`) separating schema-constrained classification from versioned policy evaluation, immutable queues/appeals, and gated enforcement."
+challenges:
+  - "Handling borderline, quoted, or negated text cleanly without silent auto-enforcement"
+  - "Preserving auditability across policy version transitions, immutable decisions, and user appeals"
+  - "Minimizing user-context exposure through hashed risk signals while isolating model tools from enforcement"
+outcome: "A Go moderation architecture combining schema-constrained ADK classification, versioned deterministic policy checks, immutable audit trails, and mandatory human enforcement sign-off."
+---
+
+## Problem
+
+Automated moderation systems that apply policy labels inconsistently or execute account actions without human review create high false-positive harm and un-auditable appeals. Safe moderation requires versioned policy rules, immutable decision records, and a hard approval boundary before enforcement.
+
+## What Was Built
+
+- **Versioned policy and schema layer (`schema.go`, `policy.go`, `internal/contract/`):** Enforces closed enums, `ModerationOutputSchema`, and deterministic `v1.0` / `v2.0` rules accounting for quotation, negation, and borderline threshold escalation.
+- **Dual-mode ADK workbench (`main.go`, `agent.go`):** Runs either as a Go Web Workbench (`serve`) or via ADK Go v2 (`web`, `console`), switching cleanly between Gemini and a deterministic offline model selector.
+- **Immutable queue, appeals, and privacy adapters (`adapters/`):** Provides a FIFO content queue, append-only immutable decision store, versioned policy registry, privacy-minimized hashed user risk signals, and an appeals flow gating all dry-run actions (`remove_content`, `suspend_user`, `notify_user`) on human approval.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/content-moderation](https://github.com/GhandyP/content-moderation)), its versioned policy rules, immutable decision/appeal adapters, dual launcher, and human-gated dry-run enforcement design.
+- **What is not attached publicly:** Enforcement actions remain dry-run only; no hosted moderation platform, live user content corpus, or production precision/recall audit is attached to this entry.

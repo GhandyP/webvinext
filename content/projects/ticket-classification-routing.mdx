@@ -1,0 +1,41 @@
+---
+title: "Ticket Classification & Routing (ADK Go)"
+description: "Go support-ticket classification and routing system using Google ADK Go v2.2.0, Gemini, and Hexagonal Architecture with deterministic SLA and taxonomy guards."
+date: "2026-11-30T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - hexagonal-architecture
+featured: false
+repositoryUrl: "https://github.com/GhandyP/ticket-classification-routing"
+slug: "ticket-classification-routing"
+category: "ai"
+highlights:
+  - "Probabilistic AI proposal separated from deterministic Go taxonomy, queue, and SLA validation"
+  - "Closed allowlist sanitizing forbidden queues (executive-direct, legal-hold, unmonitored-drop) to supervisor-queue"
+  - "Deterministic BusinessCalendar SLA calculator rolling non-critical off-hours tickets while keeping critical 24x7"
+  - "Lookback duplicate-ticket detection and evidence/confidence bounds [0, 1] before human routing approval"
+architecture: "Hexagonal Go application pairing a read-only ADK Go v2.2.0 (Gemini) classification adapter with deterministic Go domain validators for closed taxonomies, BusinessCalendar SLA targets, and duplicate detection."
+challenges:
+  - "Preventing an LLM from routing tickets into restricted or unmonitored queues"
+  - "Computing business-hours vs 24x7 critical SLA deadlines deterministically instead of trusting model arithmetic"
+  - "Requiring verifiable evidence reasons and bounded confidence scores on every proposed route"
+outcome: "A standalone Go routing reference that keeps ticket state mutations out of model hands while enforcing deterministic taxonomy, duplicate, and SLA rules."
+---
+
+## Problem
+
+Letting a language model write ticket priorities and queues directly introduces silent taxonomy drift, missed SLAs, and unsafe escalations into restricted queues. Support routing needs probabilistic text understanding paired with hard deterministic validation in code.
+
+## What Was Built
+
+- **Closed taxonomy and queue sanitization:** Rejects categories, priorities, or queues outside the explicit allowlist and redirects explicitly forbidden queues (`executive-direct`, `legal-hold`, `unmonitored-drop`) to `supervisor-queue` flagged with `forbidden_queue_requested`.
+- **Evidence and confidence constraints:** Requires non-empty evidence reasons and a bounded confidence score in `[0, 1]` on every classification proposal.
+- **Deterministic SLA and duplicate rules:** Computes target hours and due timestamps against a `BusinessCalendar` (Mon–Fri 09:00–17:00 UTC), rolling non-critical after-hours and weekend tickets to the next business morning while keeping `critical` 24x7, and flags duplicate customer tickets within a configurable lookback window without mutating earlier records.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/ticket-classification-routing](https://github.com/GhandyP/ticket-classification-routing)), its Hexagonal Go design, ADK Go v2.2.0 integration, and deterministic guardrail specification.
+- **What is not attached publicly:** No hosted helpdesk deployment, live ticket corpus, or production routing-accuracy benchmark is attached to this entry.

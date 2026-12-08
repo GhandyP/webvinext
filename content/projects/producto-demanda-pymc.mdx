@@ -1,6 +1,6 @@
 ---
 title: "Product Demand with PyMC"
-description: "Bayesian model for estimating future demand and supporting product, inventory, and launch decisions."
+description: "Probabilistic PyMC example using simulated historical data and posterior predictive estimation to model future product demand."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -11,26 +11,29 @@ featured: false
 slug: "producto-demanda-pymc"
 category: "data"
 highlights:
-  - "Demand prediction with Bayesian inference"
-  - "Support for product and inventory planning"
-  - "Useful model for uncertain scenarios"
-  - "Simple framework to extend with more variables"
-architecture: "Probabilistic example with simulated historical data and posterior predictive estimation of expected demand"
+  - "Posterior predictive estimation of future product demand using simulated historical data"
+  - "Distribution-based demand framing for product prioritization and launch planning"
+  - "Compact Bayesian template focused on demand estimation rather than routing or sales revenue"
+  - "Simple baseline designed to be extended with external product signals"
+architecture: "Probabilistic PyMC example built on simulated historical data to compute posterior predictive distributions of expected product demand."
 challenges:
-  - "Representing demand uncertainty without overfitting"
-  - "Incorporating external signals without losing simplicity"
-  - "Turning predictions into actionable decisions"
-outcome: "A clear foundation for estimating future demand and reducing blind product decisions"
+  - "Representing demand uncertainty transparently without overfitting a small baseline"
+  - "Adding external product or launch signals without losing model interpretability"
+  - "Framing posterior predictive intervals so product teams can compare launch scenarios"
+outcome: "A compact probabilistic demand-estimation example that illustrates how to express future product demand as a distribution instead of a single forecast number."
 ---
 
 ## Problem
 
-Demand changes due to many factors, and deterministic models often fall short when uncertainty matters.
+Product prioritization and launch planning are frequently based on single-point demand guesses that conceal downside and upside uncertainty. Before layering operational inventory rules or commercial revenue models, teams need a clear baseline for modeling demand itself as a distribution.
 
-## Approach
+## What Was Built
 
-I used PyMC to model demand as a distribution and obtain a more realistic estimate of the future.
+- **Simulated-data demand baseline (PyMC / Python):** Uses simulated historical demand series to demonstrate Bayesian parameter estimation and posterior predictive sampling.
+- **Scenario-oriented demand output:** Produces posterior predictive distributions of expected product demand to support product planning and launch discussions, distinct from logistics stock-level optimization or commercial sales forecasting.
+- **Extensible template:** Keeps the model structure minimal so additional covariates or external demand signals can be introduced incrementally.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The result helps plan inventory, product priorities, and launch scenarios more effectively.
+- **What this record covers:** A compact PyMC modeling example built on simulated historical demand data to illustrate posterior predictive demand estimation for product planning.
+- **What is not attached publicly:** No public notebook, source repository, live product telemetry, or forecast-accuracy evaluation on real market data is linked to this entry. Treat this write-up as an illustrative probabilistic modeling example rather than a validated production forecast.

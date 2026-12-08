@@ -1,6 +1,9 @@
+import Link from "vinext/shims/link";
+
 import { BlogCard } from "../components/blog-card";
 import { PageShell } from "../components/page-shell";
 import { ProjectCard } from "../components/project-card";
+import { WebVinextFlowFigure } from "../components/webvinext-flow-figure";
 import { loadBlogPosts, loadProjects } from "../lib/content";
 import { buildMetadata } from "../lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME } from "../lib/site-config";
@@ -25,71 +28,87 @@ export default function HomePage() {
   const allPosts = loadBlogPosts();
   const allProjects = loadProjects();
   const recentPosts = allPosts.slice(0, 3);
-  const featuredProjects = allProjects.filter((project) => project.featured).slice(0, 3);
+  const exampleProject = allProjects.find((project) => project.slug === "webvinext-site");
+  const featuredProjects = allProjects
+    .filter((project) =>
+      project.featured &&
+      project.slug !== exampleProject?.slug &&
+      project.slug !== "general-financial-risk-pymc"
+    )
+    .slice(0, 3);
 
   return (
     <PageShell
       currentPath="/"
-      eyebrow="Available for complex projects"
       title={SITE_NAME}
-      description={SITE_DESCRIPTION}
+      description="I connect people, business, and technology to make complex problems clearer."
     >
-      <section className="section-stack">
-        <div className="hero-stats">
-          <article className="hero-stat">
-            <div className="hero-stat__meta">
-              <span className="hero-stat__label">published projects</span>
-              <span className="hero-stat__signal" aria-hidden="true" />
-            </div>
-            <p className="hero-stat__value">{allProjects.length}</p>
-          </article>
+      <section id="working-example" className="home-evidence" aria-labelledby="working-example-title">
+        <h2 id="working-example-title" className="home-section-title">A working example</h2>
 
-          <article className="hero-stat">
-            <div className="hero-stat__meta">
-              <span className="hero-stat__label">technical notes</span>
-              <span className="hero-stat__signal" aria-hidden="true" />
+        {exampleProject ? (
+          <article className="home-evidence__body">
+            <div className="home-evidence__intro">
+              <p className="home-evidence__kind">Personal project · {exampleProject.status}</p>
+              <h3 className="home-evidence__title">
+                <Link href={`/projects/${exampleProject.slug}`} prefetch={false}>{exampleProject.title}</Link>
+              </h3>
+              <p>
+                This site is a place to explore what I build, how I think, and what I am learning.
+                The work behind it is available to inspect, not just describe.
+              </p>
             </div>
-            <p className="hero-stat__value">{allPosts.length}</p>
-          </article>
 
-          <article className="hero-stat">
-            <div className="hero-stat__meta">
-              <span className="hero-stat__label">runtime focus</span>
-              <span className="hero-stat__signal" aria-hidden="true" />
+            <WebVinextFlowFigure variant="home" />
+
+            <dl className="home-evidence__details">
+              <div>
+                <dt>Starting question</dt>
+                <dd>How can work and ideas be easier to explore?</dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>A portfolio with structured projects, articles, and a shared layout.</dd>
+              </div>
+              <div>
+                <dt>Keep in mind</dt>
+                <dd>This is my own evolving site, not a reported client result.</dd>
+              </div>
+            </dl>
+
+            <div className="link-row">
+              <Link className="section-link" href={`/projects/${exampleProject.slug}`} prefetch={false}>
+                Explore this project
+              </Link>
+              {exampleProject.repositoryUrl ? (
+                <a className="section-link" href={exampleProject.repositoryUrl}>Inspect the source</a>
+              ) : null}
             </div>
-            <p className="hero-stat__value">Workers</p>
           </article>
-        </div>
-
-        <article className="cta-card">
-          <p className="cta-card__title">Ideas don't survive without infrastructure. I fix what others can't.</p>
-           <p className="cta-card__copy">
-             I design architectures that scale, automate what others do manually, and solve problems others consider lost causes. Backend, infrastructure, security, and artificial intelligence converge in every project.
-           </p>
-        </article>
+        ) : (
+          <p>
+            No case study is available here yet. You can still{" "}
+            <Link className="section-link" href="/projects">explore the project collection</Link>.
+          </p>
+        )}
       </section>
 
-      <section className="section-stack">
+      <section className="section-stack" aria-labelledby="explore-work-title">
         <div className="section-heading">
-          <div className="section-heading__intro">
-            <p className="section-heading__eyebrow">Selected work</p>
-            <div className="section-heading__row">
-              <span className="section-heading__number">01</span>
-              <h2 className="section-heading__title">Featured Projects</h2>
-            </div>
+          <div>
+            <h2 id="explore-work-title" className="home-section-title">Explore the work</h2>
+            <p className="home-section-copy">
+              Different questions, visible artifacts, and room to look closer.
+              There are {allProjects.length} published projects to explore.
+            </p>
           </div>
-          <div className="section-heading__line-wrap">
-            <div className="section-heading__line" aria-hidden="true" />
-            <a className="section-link" href="/projects">
-              View all
-            </a>
-          </div>
+          <Link className="section-link" href="/projects">Browse all projects</Link>
         </div>
 
         {featuredProjects.length > 0 ? (
           <div className="section-grid section-grid--cards">
             {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard key={project.slug} project={project} headingLevel="h3" />
             ))}
           </div>
         ) : (
@@ -97,21 +116,15 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="section-stack">
+      <section className="section-stack home-section--ruled" aria-labelledby="ideas-title">
         <div className="section-heading">
-          <div className="section-heading__intro">
-            <p className="section-heading__eyebrow">Journal / build log</p>
-            <div className="section-heading__row">
-              <span className="section-heading__number">02</span>
-              <h2 className="section-heading__title">Recent Posts</h2>
-            </div>
+          <div>
+            <h2 id="ideas-title" className="home-section-title">Ideas to think with</h2>
+            <p className="home-section-copy">
+              Notes on decisions, systems, and what I am learning along the way.
+            </p>
           </div>
-          <div className="section-heading__line-wrap">
-            <div className="section-heading__line" aria-hidden="true" />
-            <a className="section-link" href="/blog">
-              View all
-            </a>
-          </div>
+          <Link className="section-link" href="/blog">Read all articles</Link>
         </div>
 
         {recentPosts.length > 0 ? (
@@ -123,6 +136,22 @@ export default function HomePage() {
         ) : (
           <div className="surface-raised empty-state muted">No posts published yet.</div>
         )}
+      </section>
+
+      <section id="conversation" className="home-conversation" aria-labelledby="conversation-title">
+        <div className="home-conversation__copy">
+          <h2 id="conversation-title" className="home-section-title">
+            What are you trying to make sense of?
+          </h2>
+          <p className="home-section-copy">
+            A conversation can start with a question, not a technical brief.
+            Share what you want to understand, improve, or build.
+          </p>
+        </div>
+        <div className="home-conversation__action">
+          <a className="button" href="https://x.com/Ghandyofmetal">Let’s talk on X</a>
+          <p className="home-conversation__channel">Existing contact channel: X</p>
+        </div>
       </section>
     </PageShell>
   );

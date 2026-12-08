@@ -1,7 +1,7 @@
 ---
 title: "Financial Risk with PyMC"
-description: "Bayesian estimation of VaR and critical loss probability with FastAPI and Flutter."
-date: "2026-03-27T00:00:00.000Z"
+description: "Bayesian workflow using PyMC, FastAPI, and Flutter to estimate Value at Risk (VaR) and configurable critical-loss probabilities across full posterior distributions."
+date: "2026-10-05T00:00:00.000Z"
 status: "completed"
 stack:
   - python
@@ -9,29 +9,34 @@ stack:
   - fastapi
   - flutter
 featured: true
+repositoryUrl: "https://github.com/GhandyP/bayesian-financial-risk-analyzer"
 slug: "finanzas-riesgo-pymc"
 category: "data"
 highlights:
-  - "Value at Risk with Bayesian inference"
-  - "Configurable critical loss threshold"
-  - "Validation and smoke tests"
-  - "Designed for operational financial analysis"
-architecture: "PyMC helper, FastAPI backend, and Flutter app for estimating financial risk and visualizing loss distribution"
+  - "Bayesian Value at Risk (VaR) estimation returning posterior loss distributions instead of single point values"
+  - "Configurable critical-loss threshold evaluation exposed through a FastAPI service contract"
+  - "Flutter client focused on interactive loss-tail visualization and operational risk reading"
+  - "Validation and smoke-test coverage targeting contract stability and traceable model outputs"
+architecture: "Three-layer stack: a PyMC Bayesian modeling helper for posterior loss estimation, a FastAPI backend exposing structured risk endpoints, and a Flutter frontend rendering loss distributions and threshold probabilities."
 challenges:
-  - "Controlling sampling latency"
-  - "Maintaining stable API contracts"
-  - "Making results traceable"
-outcome: "A tool for measuring risk with more context than a point calculation"
+  - "Bounding Bayesian sampling latency so interactive API requests remain responsive"
+  - "Keeping typed FastAPI contracts stable across model iterations and Flutter UI consumption"
+  - "Ensuring estimated risk metrics and threshold parameters remain traceable per run"
+outcome: "A structured end-to-end modeling workflow that exposes loss tails and threshold exceedance probabilities alongside VaR, designed for decision support under uncertainty."
 ---
 
 ## Problem
 
-Financial risk requires more than fixed numbers; it's essential to see distribution and loss tails.
+Single-number risk summaries obscure tail exposure and parameter uncertainty. When evaluating financial downside, decision-makers need to see the shape of the loss distribution, inspect Value at Risk (VaR), and estimate the probability of exceeding a specific critical loss threshold rather than relying on an opaque point calculation.
 
-## Approach
+## What Was Built
 
-I built a Bayesian workflow to estimate VaR and probability of losses above thresholds.
+- **Bayesian modeling layer (PyMC / Python):** Estimates posterior loss distributions, VaR, and threshold-exceedance probabilities so uncertainty stays explicit in the output.
+- **Service boundary (FastAPI):** Wraps the modeling helper behind stable API contracts that accept configurable critical-loss thresholds and return traceable structured results.
+- **Visualization client (Flutter):** Consumes the backend contract to present loss distributions and threshold risk signals for operational financial analysis.
+- **Verification focus:** Incorporates input validation and smoke tests aimed at keeping API contracts predictable and outputs reproducible across runs.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The project improves risk reading and decision-making under uncertainty.
+- **What this record covers:** The public repository ([GhandyP/bayesian-financial-risk-analyzer](https://github.com/GhandyP/bayesian-financial-risk-analyzer)), its probabilistic modeling workflow (PyMC → FastAPI → Flutter), configurable threshold design, and engineering constraints around sampling latency, API stability, and traceability.
+- **What is not attached publicly:** No hosted live demo, benchmark dataset, sampling latency measurements, or backtested financial performance outcomes are linked to this entry. Treat this write-up as an architecture and modeling workflow case study rather than a validated quantitative benchmark or production audit.

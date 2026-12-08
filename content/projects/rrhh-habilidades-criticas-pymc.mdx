@@ -1,6 +1,6 @@
 ---
 title: "Critical Skills with PyMC"
-description: "Bayesian analysis to identify the skills that most influence project success."
+description: "Bayesian workflow with PyMC, FastAPI, and Flutter estimating relative skill weights and credible intervals across projects."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,29 @@ featured: false
 slug: "rrhh-habilidades-criticas-pymc"
 category: "data"
 highlights:
-  - "Skill weights by project"
-  - "Credible intervals and relative importance"
-  - "Top priority projects"
-  - "Support for talent planning"
-architecture: "FastAPI API on top of a PyMC model and a Flutter frontend to analyze which skills impact success most"
+  - "Bayesian estimation of relative skill weights with credible intervals per project"
+  - "Priority-project highlighting based on modeled skill-importance signals"
+  - "FastAPI service exposing weight intervals to a Flutter exploration interface"
+  - "Explicit uncertainty framing to avoid over-reading small project samples"
+architecture: "Three-layer stack pairing a PyMC Bayesian weight-estimation model with a FastAPI API and a Flutter client for inspecting skill weights, credible intervals, and priority projects."
 challenges:
-  - "Interpreting each skill's weight without oversimplifying"
-  - "Prioritizing when data is scarce"
-  - "Making the analysis useful for business and HR"
-outcome: "A foundation for deciding where critical capabilities should be strengthened"
+  - "Interpreting modeled skill weights without overstating correlation as direct causation"
+  - "Communicating wide credible intervals transparently when project history is sparse"
+  - "Keeping statistical outputs actionable for business and HR capability planning"
+outcome: "A structured workflow for inspecting relative skill weights and credible intervals to inform capability-planning discussions."
 ---
 
 ## Problem
 
-It is not always clear which skills make the biggest difference in a specific project.
+When historical project records are limited, ranking which skills matter most by simple averages can produce misleading priorities. Capability planning needs relative skill weights paired with credible intervals so teams can see how much uncertainty surrounds each estimate.
 
-## Approach
+## What Was Built
 
-I built a Bayesian analysis to estimate skill importance and highlight priority projects.
+- **Bayesian skill-weight model (PyMC / Python):** Estimates relative skill weights and credible intervals across project records so small-sample uncertainty stays visible.
+- **Analytics API (FastAPI):** Serves structured skill-weight distributions and highlighted priority projects to downstream consumers.
+- **Planning client (Flutter):** Visualizes relative importance and interval bounds for HR and delivery review.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The result guides investment in training and profile selection.
+- **What this record covers:** The PyMC → FastAPI → Flutter workflow for estimating skill weights, credible intervals, and relative priority signals.
+- **What is not attached publicly:** No public repository, live demo, organizational project dataset, or causal proof that specific skills caused project success is linked to this entry. Modeled weights indicate statistical association within the supplied records, not causal proof.

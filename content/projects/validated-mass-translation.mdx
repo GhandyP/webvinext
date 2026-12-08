@@ -1,0 +1,41 @@
+---
+title: "Validated Mass Translation (ADK Go)"
+description: "Go and Google ADK batch-translation CLI that constrains model output to segment IDs and text while pure-Go offline checks reject lost placeholders, tags, numbers, or glossary terms."
+date: "2026-10-13T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - localization
+featured: false
+repositoryUrl: "https://github.com/GhandyP/validated-mass-translation"
+slug: "validated-mass-translation"
+category: "ai"
+highlights:
+  - "Pure-Go offline validator rejects translations that drop placeholders (`%s`), alter HTML tags (`<b>` → `<i>`), corrupt numbers, miss glossary terms, or merge segment IDs"
+  - "Model output restricted strictly to `{\"segments\": [{\"id\", \"text\"}]}`—Go owns status, language tags, ordering, warnings, and acceptance"
+  - "Fails loudly on localization fidelity regressions instead of shipping broken locale bundles"
+  - "Verified with offline Go unit tests and GitHub Actions CI while explicitly marking live Gemini untested"
+architecture: "Go + Google ADK batch localization CLI isolating schema-constrained segment translation from a pure-Go offline fidelity validator that governs ordering, metadata, warnings, and final pass/fail status."
+challenges:
+  - "Enforcing localization invariants (placeholders, markup tags, numeric literals, glossary terms, segment identity) beyond JSON schema validity"
+  - "Preventing models from self-reporting acceptable status or rewriting target language metadata"
+  - "Keeping batch validation fast, deterministic, and fully offline-testable in CI"
+outcome: "A Go batch-translation guardrail CLI demonstrating how separating model text generation from deterministic Go fidelity checks protects localization bundles from silent corruption."
+---
+
+## Problem
+
+Schema-constrained LLM translation guarantees valid JSON shape, not localization fidelity: placeholders like `%s` still vanish, tags like `<b>` drift into `<i>`, numbers get reformatted unexpectedly, glossary terms disappear, and adjacent segments get merged.
+
+## What Was Built
+
+- **Minimal model output contract:** Limits the Google ADK Go agent strictly to returning `{"segments": [{"id": "...", "text": "..."}]}` so the model cannot decide draft status, language tags, warnings, ordering, or final acceptability.
+- **Pure-Go offline fidelity validator:** Independently verifies every translated batch in Go—rejecting missing placeholders, altered tags, corrupted numbers, dropped glossary terms, missing/merged segment IDs, or target-language mismatches so broken bundles fail loudly.
+- **CI-tested offline suite:** Verified via offline Go tests and GitHub Actions CI.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/validated-mass-translation](https://github.com/GhandyP/validated-mass-translation)), its Go + ADK Go minimal translation contract, deterministic fidelity validator, and CI-backed offline test suite.
+- **What is not attached publicly:** README explicitly marks live Gemini execution untested; no hosted translation service, CAT-tool connector, or human linguistic-quality score is attached.

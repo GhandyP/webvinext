@@ -1,0 +1,42 @@
+---
+title: "Survey and NPS Analysis Pipeline"
+description: "Typed, privacy-safe Survey and NPS analysis pipeline in Go combining deterministic scoring, read-only ADK Go theme analysis, and human-reviewed export."
+date: "2026-12-06T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - privacy
+featured: true
+repositoryUrl: "https://github.com/GhandyP/survey-nps-analysis"
+slug: "survey-nps-analysis"
+category: "ai"
+highlights:
+  - "Deterministic NPS boundary classification (detractor, passive, promoter) with exact count reconciliation"
+  - "PII scrubbing, SHA-256 salted anonymization, and k-anonymity small-sample suppression before LLM exposure"
+  - "Read-only ADK Go theme analyzer with zero write tools plus deterministic offline heuristic fallback"
+  - "Post-LLM grounding verifier rejecting hallucinated anonymous IDs or ungrounded quotes before human-reviewed export"
+architecture: "Hexagonal Go pipeline separating typed domain invariants, deterministic NPS and PII-redaction processing, read-only JSON/CSV import adapters, a zero-write ADK Go structured-output ThemeAnalyzer, and human-gated report export."
+challenges:
+  - "Preventing direct respondent PII or small-group re-identification from leaking into LLM theme extraction"
+  - "Verifying that every LLM-reported theme and quote maps back to real anonymized response IDs"
+  - "Supporting deterministic offline execution alongside Gemini-backed ADK Go sessions"
+outcome: "A reproducible Go pipeline that keeps NPS math, privacy enforcement, and quote grounding deterministic while confining the model to read-only thematic synthesis."
+---
+
+## Problem
+
+Running LLM summarization directly over raw customer survey exports risks miscalculating NPS totals, exposing respondent PII, re-identifying small cohorts, or inventing supporting quotes. Reliable feedback analysis needs deterministic math and privacy boundaries around any probabilistic thematic grouping.
+
+## What Was Built
+
+- **Typed domain and deterministic scoring (`internal/domain/schema.go`, `analysis.go`):** Enforces `SurveyBatch` to `SurveyAnalysis` contracts, exact NPS boundary classification (`0..6` detractor, `7..8` passive, `9..10` promoter), and count reconciliation invariants.
+- **Privacy and grounding guards (`adapters/survey.go`, `analysis.go`):** Imports JSON/CSV files read-only, strips direct PII columns, hashes raw identifiers with SHA-256 plus salt, scrubs emails and phone numbers before model input, applies k-anonymity suppression (`MinGroupSize`), and rejects hallucinated `anonymousID` references or ungrounded quotes post-LLM.
+- **Read-only ADK Go analyzer (`adk_analyzer.go`):** Runs structured-output batch theme analysis via `google.golang.org/adk` with zero write tools and ships a deterministic offline `HeuristicThemeAnalyzer` for air-gapped or local testing.
+- **Human-reviewed export:** Gates final report export behind explicit review approval rather than mutating reporting systems automatically.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/survey-nps-analysis](https://github.com/GhandyP/survey-nps-analysis)), its Go domain contracts, privacy redaction and k-anonymity pipeline, read-only ADK Go integration, and offline heuristic mode documented in the README.
+- **What is not attached publicly:** No hosted demo, production survey dataset, or live enterprise reporting integration is attached to this entry.

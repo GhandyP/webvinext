@@ -1,0 +1,40 @@
+---
+title: "Spoken English Chunks Study App"
+description: "Static Astro and TypeScript browser study tool for practicing 300 spoken-English chunks with pre-generated Edge TTS audio and local browser progress."
+date: "2026-09-17T00:00:00.000Z"
+status: "completed"
+stack:
+  - astro
+  - typescript
+  - edge-tts
+  - static-web
+featured: false
+repositoryUrl: "https://github.com/GhandyP/spoken-english-chunks"
+slug: "spoken-english-chunks"
+category: "education"
+highlights:
+  - "Static Astro + TypeScript study interface covering 300 structured spoken-English chunks"
+  - "Consistent audio generation pipeline (`npm run generate-audio`) via edge-tts (`en-US-AriaNeural`) for C001–C300"
+  - "Zero-backend persistence storing study progress locally in browser localStorage—no account required"
+  - "Lightweight build and preview workflow runnable locally in three npm commands"
+architecture: "Static Astro and TypeScript frontend paired with an offline Node/edge-tts audio-generation script writing `public/audio/C001.mp3` through `public/audio/C300.mp3` and persisting learner state in browser localStorage."
+challenges:
+  - "Delivering consistent pronunciation audio across 300 study items without paying runtime TTS API costs"
+  - "Keeping the learning experience instant and private with zero user accounts or backend infrastructure"
+  - "Structuring the curriculum specification cleanly alongside repeatable static builds"
+outcome: "A zero-backend, static Astro study tool that pairs 300 curated spoken-English chunks with reproducible offline-generated audio and local progress tracking."
+---
+
+## Problem
+
+Language learners practicing high-frequency spoken phrases often face paywalled apps, mandatory accounts, or inconsistent audio playback. A focused drill tool can run completely statically in the browser while still offering consistent pronunciation audio and persistent study progress.
+
+## What Was Built
+
+- **Static Astro study app:** Built with Astro and TypeScript around the 300 spoken-English chunks specified in `00-plan-y-especificacion.md`, keeping all progress in browser `localStorage` with no account or server backend required.
+- **Repeatable TTS audio pipeline:** Uses `npm run generate-audio` backed by `edge-tts` (`en-US-AriaNeural`) to generate consistent audio assets (`public/audio/C001.mp3` through `public/audio/C300.mp3`) prior to static build or local dev.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/spoken-english-chunks](https://github.com/GhandyP/spoken-english-chunks)), its Astro + TypeScript static structure, `edge-tts` audio generation script, and browser-local persistence design.
+- **What is not attached publicly:** No hosted public URL, user analytics, or learning-retention study is attached to this entry.

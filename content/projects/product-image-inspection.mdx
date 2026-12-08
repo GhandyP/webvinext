@@ -1,0 +1,41 @@
+---
+title: "Product Image Inspection (ADK Go)"
+description: "Go and Google ADK v2 inspection evaluator assigning one deterministic evidence-backed status (pass, fail, review) per declared criterion and escalating ambiguity to humans."
+date: "2026-10-14T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - quality-assurance
+featured: false
+repositoryUrl: "https://github.com/GhandyP/product-image-inspection"
+slug: "product-image-inspection"
+category: "ai"
+highlights:
+  - "Models only produce descriptions and observations; deterministic Go (`internal/evaluate`) assigns every criterion verdict"
+  - "Strict tri-state output (`pass`, `fail`, `review`) with explicit escalation reasons (`no_observation`, `indeterminate_observation`, `low_confidence`, `contradictory_observations`)"
+  - "Never silently drops missing criteria or guesses—ambiguous criteria exit with status code `1` and require human review"
+  - "Every result explicitly flags qualified human approval as required and never triggers inventory actions"
+architecture: "Go + Google ADK v2 evaluation CLI separating multimodal observation generation from deterministic criterion evaluation and independent verification (`internal/evaluate`), tracked with ODD specifications in `odd/tasks/`."
+challenges:
+  - "Stopping vision-language models from collapsing missing or contradictory observations into confident pass/fail verdicts"
+  - "Making every criterion's evidence location, confidence, and escalation reason auditable in machine-readable output"
+  - "Keeping inventory-control decisions strictly outside automated model authority"
+outcome: "A deterministic Go inspection-verdict engine ensuring weak, missing, or conflicting visual evidence always escalates visibly to qualified human reviewers."
+---
+
+## Problem
+
+Using vision models directly to pass or fail product inspections hides low-confidence guesses, quietly skips unobserved criteria, and masks contradictory evidence. Quality inspection requires strict separation between raw visual observations and deterministic pass/fail/review policy evaluation.
+
+## What Was Built
+
+- **Deterministic criterion evaluator (`internal/evaluate`):** Maps observations against declared criteria into exactly one of three statuses—`pass` (unanimous agreement criterion holds), `fail` (unanimous agreement criterion is broken), or `review` (`no_observation`, `indeterminate_observation`, `low_confidence`, `contradictory_observations`)—and re-verifies outputs before returning.
+- **Explicit escalation semantics:** Refuses to drop or guess missing evidence; any `review` status surfaces the evidence trail and causes the CLI to exit `1` while declaring qualified human approval required.
+- **ODD traceability (`odd/tasks/`):** Developed and documented with an in-repo Organic Driven Development specification and logbook.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/product-image-inspection](https://github.com/GhandyP/product-image-inspection)), its Go + ADK Go v2 observation-vs-verdict split, tri-state escalation rules, and ODD documentation.
+- **What is not attached publicly:** Takes zero inventory actions; live model paths are explicitly unverified in the README, and no factory camera feed or production defect-rate benchmark is attached.

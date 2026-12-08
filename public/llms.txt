@@ -1,0 +1,18 @@
+# Ghandy
+
+> Personal engineering portfolio and technical blog covering software architecture, DevSecOps, infrastructure, and applied AI.
+
+The canonical site is https://ghandy.dev. Project pages describe the work and link to public source material where available. Blog posts document lessons from building and operating personal projects.
+
+## Profile and projects
+
+- [Home](https://ghandy.dev/): Start here for an overview of the site and its featured work.
+- [About Ghandy](https://ghandy.dev/about): Public profile, areas of practice, and contact links.
+- [Projects](https://ghandy.dev/projects): Portfolio of engineering, applied Bayesian data, and deterministic Go/Google ADK agent systems with explicit human-review boundaries (including Survey and NPS Analysis Pipeline and Policy-Aware Complaint Management).
+- [WebVinext Platform](https://ghandy.dev/projects/webvinext-site): The portfolio itself, built with Vinext, MDX, and Cloudflare Workers.
+
+## Technical writing
+
+- [Blog](https://ghandy.dev/blog): Index of published technical articles.
+- [What the Astro Portfolio Taught Me](https://ghandy.dev/blog/lessons-from-astro-cloudflare-portfolio): Lessons from the previous portfolio about content structure and static delivery.
+- [DevOps Practices for Personal Projects](https://ghandy.dev/blog/devops-for-personal-projects): Practical notes on validation, previews, and deployments.

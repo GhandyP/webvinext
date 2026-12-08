@@ -1,6 +1,6 @@
 ---
 title: "Modular Microservices in Go"
-description: "Scalable backend system built with a microservices architecture in Go to demonstrate the ability to design decoupled systems."
+description: "Modular Go backend architecture exploring decoupled service boundaries, explicit API contracts, and independent component lifecycle design."
 date: "2026-03-23T00:00:00.000Z"
 status: "completed"
 stack:
@@ -10,25 +10,29 @@ featured: true
 slug: "microservicios-go"
 category: "backend"
 highlights:
-  - "Modular microservices architecture in Go"
-  - "Scalable, decoupled backend system"
-  - "Service organization for maintenance and evolution"
-  - "Implemented and running in production"
-architecture: "Go microservices system with independent services communicating through well-defined APIs, designed for horizontal scalability and independent maintenance"
+  - "Modular Go backend organized around explicit single-responsibility service boundaries"
+  - "Inter-service communication modeled through defined API contracts to limit tight coupling"
+  - "Architecture structured so individual services can evolve and scale independently"
+  - "Focused exploration of service decomposition, contract boundaries, and maintainability tradeoffs"
+architecture: "Modular Go microservices architecture separating domain responsibilities into independent services connected through explicit API contracts."
 challenges:
-  - "Defining clear service boundaries to avoid unnecessary coupling"
-  - "Managing service-to-service communication efficiently and reliably"
-  - "Establishing deployment and scaling patterns for each independent service"
-outcome: "Demonstrated ability to design decoupled systems that scale horizontally, reducing maintenance complexity and enabling independent component evolution"
+  - "Defining clear service boundaries to avoid distributed coupling and unnecessary network hops"
+  - "Keeping inter-service API contracts reliable and predictable across independent changes"
+  - "Structuring deployment and scaling boundaries without over-complicating local development"
+outcome: "A modular Go backend architecture demonstrating decoupled service responsibilities and explicit API boundaries for maintainable system design."
 ---
+
 ## Problem
 
-Many backend systems start as monoliths that become difficult to maintain, scale, and evolve as complexity and functionality grow. Teams face challenges such as risky deployments, difficulty scaling specific components, and coupling that slows development.
+Monolithic backend services often accumulate tight internal coupling as features expand, making isolated changes harder to reason about and forcing unrelated components to share the same release and scaling boundary.
 
-## Approach
+## What Was Built
 
-I designed and implemented a microservices architecture in Go where each service has a well-defined responsibility and communicates with others through stable APIs. Each service is independent in terms of deployment, scaling, and maintenance, which makes it possible to evolve parts of the system without affecting others.
+- **Service decomposition in Go:** Structured backend responsibilities into modular Go services with explicit ownership boundaries rather than shared mutable internals.
+- **Explicit API contracts:** Defined clear interfaces between services so components communicate over stable boundaries instead of implicit coupling.
+- **Independent lifecycle layout:** Designed service modules so build, deployment, and scaling policies can be tailored per component rather than across a single coupled runtime.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The result is a scalable backend system where services can be developed, deployed, and scaled independently. This reduces deployment risk, allows resources to be optimized based on each service's specific needs, and supports continuous evolution without requiring full rewrites.
+- **What this record covers:** The architectural design, Go service boundary organization, API contract separation, and distributed-system tradeoffs addressed by the design.
+- **What is not attached publicly:** No public source repository, live deployment artifact, service catalog, load benchmark, or production telemetry is linked to this entry. Treat this write-up as an architecture design record rather than a verified production deployment or measured reliability report.

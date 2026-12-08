@@ -1,6 +1,6 @@
 ---
 title: "Talent Assignment with PyMC"
-description: "Bayesian optimization for assigning employees to projects based on skills and requirements."
+description: "Bayesian talent-assignment workflow using PyMC, FastAPI, and Flutter to compute person-project compatibility matrices, heatmaps, and suggested matches."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,29 @@ featured: false
 slug: "rrhh-asignacion-talentos-pymc"
 category: "data"
 highlights:
-  - "Matching between skills and projects"
-  - "Compatibility matrix and heatmap"
-  - "Suggested assignments for HR"
-  - "Designed for operational decision-making"
-architecture: "Bayesian compatibility engine exposed through an API and consumed from Flutter to review optimal assignments"
+  - "Person-to-project skill compatibility scoring modeled with PyMC"
+  - "Compatibility matrix and heatmap outputs paired with suggested assignment lists"
+  - "FastAPI service boundary keeping compatibility outputs consistent for UI consumption"
+  - "Flutter review interface built for comparing candidate-project fit"
+architecture: "Three-layer stack combining a PyMC Bayesian compatibility engine, a FastAPI backend exposing compatibility matrices and suggested matches, and a Flutter interface displaying heatmaps and recommendations."
 challenges:
-  - "Comparing profiles and requirements without losing stability"
-  - "Providing a clear, actionable recommendation"
-  - "Maintaining consistency between backend and frontend"
-outcome: "A way to assign available talent more effectively to concrete projects"
+  - "Scoring profile-to-requirement fit consistently across heterogeneous project needs"
+  - "Presenting probabilistic compatibility matrices as clear, reviewable recommendations"
+  - "Keeping backend scoring payloads aligned with the Flutter heatmap and match views"
+outcome: "A structured compatibility-scoring workflow that turns employee skill profiles and project requirements into inspectable matrices and assignment suggestions."
 ---
 
 ## Problem
 
-Assigning people to projects is often done manually, which leaves opportunities unused.
+Manual project staffing makes it easy to overlook capable candidates or misalign skills with project demands. Staffing reviews benefit from an inspectable compatibility view that compares profiles against project requirements consistently rather than ad hoc.
 
-## Approach
+## What Was Built
 
-I modeled compatibility with PyMC and presented the result in an operational interface.
+- **Bayesian compatibility engine (PyMC / Python):** Scores person-to-project fit from skill profiles and project requirements under uncertainty.
+- **Assignment API (FastAPI):** Exposes compatibility matrices, heatmap data, and suggested person-project matches through a consistent service contract.
+- **Review client (Flutter):** Visualizes the compatibility heatmap and candidate recommendations so HR and delivery leads can compare staffing options.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The system suggests assignments with a better fit between capabilities and demand.
+- **What this record covers:** The PyMC → FastAPI → Flutter compatibility-matrix architecture, heatmap output framing, and backend-to-client consistency constraints.
+- **What is not attached publicly:** No public repository, live demo, real staffing dataset, or measured placement-quality outcome is linked to this entry. Treat this write-up as a modeling and interface workflow description rather than a validated HR production deployment.

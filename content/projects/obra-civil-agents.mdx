@@ -1,0 +1,44 @@
+---
+title: "Civil Construction Multi-Agent Workflow"
+description: "Full-stack construction workflow platform combining FastAPI, React, SQLite/WAL, and a Go Google ADK v2 multi-agent pipeline from plans to budgeting and audit."
+date: "2026-09-19T00:00:00.000Z"
+status: "completed"
+stack:
+  - fastapi
+  - react
+  - typescript
+  - sqlite
+  - go
+  - google-adk
+featured: false
+repositoryUrl: "https://github.com/GhandyP/obra-civil-agents"
+slug: "obra-civil-agents"
+category: "fullstack"
+highlights:
+  - "End-to-end civil construction lifecycle: blueprint reading, quantity takeoffs, itemized budgets, executive report, and audit"
+  - "Three-tier workspace pairing React/Vite SPA, FastAPI + SQLite/WAL backend (JWT, RBAC, WebSockets), and Go ADK v2 agents"
+  - "Graph workflow with human-in-the-loop (HITL) checkpoints emitting real-time task and run events over WebSockets"
+  - "Adversarial review-hardened implementation covering batch queries, no silent clamping, path safety, and reconnect backoff"
+architecture: "Modular monorepo connecting a React + Vite + TypeScript SPA (`frontend/`), a FastAPI + SQLAlchemy + SQLite/WAL REST and WebSocket API with JWT/RBAC (`backend/`), and a Google ADK Go v2 multi-agent graph engine (`agentes/`)."
+challenges:
+  - "Coordinating asynchronous multi-agent runs with human review and live board updates without losing traceability"
+  - "Keeping itemized quantity takeoffs, budgets, and audit records consistent across API writes and WebSocket broadcasts"
+  - "Hardening query efficiency, error transparency, and client reconnect behavior under adversarial code review"
+outcome: "A full-stack civil-engineering coordination platform uniting deterministic persistence, real-time visibility, and human-in-the-loop Go ADK agents."
+---
+
+## Problem
+
+Civil construction preparation spans blueprint interpretation, quantity takeoffs, itemized budgeting, executive reporting, and audit checks—steps often scattered across disconnected spreadsheets with weak traceability. Teams need one shared workflow where automated assistance stays auditable and human-supervised.
+
+## What Was Built
+
+- **Backend API and persistence (`backend/`):** Built with FastAPI, SQLAlchemy, and SQLite in WAL mode, providing versioned REST endpoints, JWT authentication, RBAC, and live WebSocket event broadcasting for tasks, runs, and audit events.
+- **Interactive web client (`frontend/`):** React + Vite + TypeScript SPA rendering the live project board, itemized budgets, and run status synchronized over WebSockets.
+- **Multi-agent graph engine (`agentes/`):** Go service on Google ADK v2 implementing graph workflows with human-in-the-loop (HITL) checkpoints that write tasks and events back through the API.
+- **Specification and adversarial quality trail (`doc/`, `odd/`):** Documents system specs alongside adversarial review rules (batch queries, no silent clamping, no internal path exposure, conditional re-renders, and WebSocket backoff).
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/obra-civil-agents](https://github.com/GhandyP/obra-civil-agents)), its FastAPI/React/SQLite/Go-ADK architecture, live WebSocket data flow, and checked-in specification and review notes.
+- **What is not attached publicly:** No hosted public deployment, real commercial construction blueprints, or audited site-cost accuracy study is attached to this entry.

@@ -1,0 +1,41 @@
+---
+title: "Permission-Aware Customer FAQ Responder"
+description: "Go reference implementation on ADK Go v2.2.0 and Gemini delivering tenant-isolated, citation-grounded FAQ answers with PII allowlisting and human approval gates."
+date: "2026-12-04T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - security
+featured: false
+repositoryUrl: "https://github.com/GhandyP/adk-go-customer-faq-responder"
+slug: "adk-go-customer-faq-responder"
+category: "ai"
+highlights:
+  - "Strict tenant_id isolation rejecting cross-tenant account lookups with ErrTenantMismatch"
+  - "Explicit account-field allowlist blocking sensitive PII fields even under direct English or Spanish prompts"
+  - "Mandatory grounded citations tied to fresh, approved versioned FAQ entries (stale: false)"
+  - "Deterministic escalation for missing matches, stale FAQs, or unauthorized account requests before human send"
+architecture: "Standalone Go service using Google ADK Go v2.2.0 and Gemini with deterministic tenant-scoped retrieval, allowlisted account projection, citation verification, structured escalation, and human support-agent approval gates."
+challenges:
+  - "Preventing cross-tenant data leakage and prompt-induced disclosure of sensitive account fields"
+  - "Refusing to answer when FAQ entries are stale or absent rather than guessing"
+  - "Keeping customer message dispatch and ticket updates gated on explicit human approval"
+outcome: "A safety-first customer FAQ responder reference showing how tenant boundaries, field allowlists, and fresh-citation checks constrain LLM support workflows."
+---
+
+## Problem
+
+Automated FAQ responders often leak cross-tenant context, expose sensitive account fields, or answer confidently from outdated documentation. Support teams need strict permission boundaries, explicit citation grounding, and predictable escalation when evidence is missing.
+
+## What Was Built
+
+- **Grounded citation contract:** Requires every non-escalated `FAQResponse` to cite at least one fresh, approved FAQ entry (`faq_id`, `version`, `excerpt`, `stale: false`).
+- **Tenant isolation and PII allowlisting:** Scopes FAQ retrieval and account lookups strictly by `tenant_id` (returning `ErrTenantMismatch` and escalating as `unauthorized_account` on mismatch) and restricts account context to an explicit allowlist (`plan`, `status`, `region`, `preferred_language`, `last_invoice_status`, `renewal_date`), excluding sensitive credentials and financial identifiers.
+- **Deterministic escalation and approval boundary:** Routes unsupported or unsafe inquiries through structured escalation reasons (`no_match`, `stale_faq`, `unauthorized_account`) and never sends a customer message or updates a ticket without human support-agent approval.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/adk-go-customer-faq-responder](https://github.com/GhandyP/adk-go-customer-faq-responder)) and its documented ADK Go v2.2.0 tenant-isolation, citation-grounding, PII-allowlist, and escalation rules.
+- **What is not attached publicly:** No hosted support portal, live customer knowledge base, or production response-accuracy telemetry is attached to this entry.

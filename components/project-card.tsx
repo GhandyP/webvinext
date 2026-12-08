@@ -1,12 +1,34 @@
+import Link from "vinext/shims/link";
+
 import type { Project } from "../lib/content";
 
 interface ProjectCardProps {
   project: Project;
   href?: string;
+  headingLevel?: "h2" | "h3";
 }
 
-export function ProjectCard({ project, href = `/projects/${project.slug}` }: ProjectCardProps) {
+const INTERNAL_ORIGIN = "https://example.invalid";
+
+function isInternalSitePath(href: string): boolean {
+  if (!href.startsWith("/") || href.startsWith("//") || /[\u0000-\u001f\u007f\\]/.test(href)) {
+    return false;
+  }
+
+  try {
+    return new URL(href, INTERNAL_ORIGIN).origin === INTERNAL_ORIGIN;
+  } catch {
+    return false;
+  }
+}
+
+export function ProjectCard({
+  project,
+  href = `/projects/${project.slug}`,
+  headingLevel: Heading = "h2",
+}: ProjectCardProps) {
   const statusClass = `project-card__status project-card__status--${project.status.toLowerCase()}`;
+  const useInternalLink = isInternalSitePath(href);
 
   return (
     <article className="card-panel project-card">
@@ -20,9 +42,13 @@ export function ProjectCard({ project, href = `/projects/${project.slug}` }: Pro
         </div>
       </div>
 
-      <h2 className="project-card__title">
-        <a href={href}>{project.title}</a>
-      </h2>
+      <Heading className="project-card__title">
+        {useInternalLink ? (
+          <Link href={href} prefetch={false}>{project.title}</Link>
+        ) : (
+          <a href={href}>{project.title}</a>
+        )}
+      </Heading>
 
       <p className="project-card__description">{project.description}</p>
 
@@ -45,12 +71,12 @@ export function ProjectCard({ project, href = `/projects/${project.slug}` }: Pro
       {(project.repositoryUrl || project.demoUrl) ? (
         <div className="project-card__footer">
           {project.repositoryUrl ? (
-            <a className="project-card__link" href={project.repositoryUrl}>
+            <a className="project-card__link" href={project.repositoryUrl} aria-label={`Source code for ${project.title}`}>
               Source
             </a>
           ) : null}
           {project.demoUrl ? (
-            <a className="project-card__link" href={project.demoUrl}>
+            <a className="project-card__link" href={project.demoUrl} aria-label={`Live demo for ${project.title}`}>
               Live demo
             </a>
           ) : null}

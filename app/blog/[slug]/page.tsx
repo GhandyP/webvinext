@@ -1,8 +1,14 @@
+import Link from "vinext/shims/link";
 import { notFound } from "vinext/shims/navigation";
 
 import { PageShell } from "../../../components/page-shell";
+import { SeoJsonLd } from "../../../components/seo-json-ld";
 import { getBlogPostBySlug, loadBlogPosts, mdxComponents } from "../../../lib/content";
+import { PROFILE_PATH, blogPostingJsonLd } from "../../../lib/search-structured-data";
 import { buildMetadata } from "../../../lib/seo";
+import { SITE_NAME } from "../../../lib/site-config";
+
+const ATTRIBUTED_SLUG = "lessons-from-astro-cloudflare-portfolio";
 
 interface BlogPostPageProps {
   params: {
@@ -10,11 +16,12 @@ interface BlogPostPageProps {
   };
 }
 
-function formatDate(date: string): string {
+function formatDate(date: string, timeZone?: string): string {
   return new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
+    ...(timeZone ? { timeZone } : {}),
   });
 }
 
@@ -60,44 +67,62 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const Content = post.Content;
+  const showAuthor = post.slug === ATTRIBUTED_SLUG;
+  // Keep the pilot's visible calendar dates aligned with its UTC timestamps.
+  const timeZone = showAuthor ? "UTC" : undefined;
 
   return (
-    <PageShell
-      currentPath="/blog"
-      eyebrow="Blog entry"
-      title={post.title}
-      description={post.description}
-    >
-      <article className="surface rich-copy">
-        <div className="meta-row">
-          <span className="meta-copy">
-            <time dateTime={post.date}>Published {formatDate(post.date)}</time>
-          </span>
+    <PageShell currentPath={`/blog/${post.slug}`}>
+      <article className="article-page">
+        {showAuthor ? <SeoJsonLd data={blogPostingJsonLd(post)} /> : null}
+        <header className="article-hero" aria-labelledby="article-title">
+          <p className="article-note">Blog / Article</p>
+          <h1 id="article-title" className="article-hero__title">
+            {post.title}
+          </h1>
+          <p className="article-hero__lede">{post.description}</p>
 
-          {post.updatedDate ? (
-            <span className="meta-copy">
-              <time dateTime={post.updatedDate}>Updated {formatDate(post.updatedDate)}</time>
+          <div className="article-meta">
+            {showAuthor ? (
+              <span>
+                By{" "}<Link className="article-secondary-link" href={PROFILE_PATH}>{SITE_NAME}</Link>
+              </span>
+            ) : null}
+            <span>
+              Published <time dateTime={post.date}>{formatDate(post.date, timeZone)}</time>
             </span>
+
+            {post.updatedDate ? (
+              <span>
+                Updated <time dateTime={post.updatedDate}>{formatDate(post.updatedDate, timeZone)}</time>
+              </span>
+            ) : null}
+          </div>
+
+          {post.tags.length > 0 ? (
+            <ul className="article-tags" aria-label="Article topics">
+              {post.tags.map((tag) => (
+                <li key={tag}>#{tag}</li>
+              ))}
+            </ul>
           ) : null}
-        </div>
 
-        {post.tags.length > 0 ? (
-          <ul className="tag-list">
-            {post.tags.map((tag) => (
-              <li className="tag tag--topic" key={tag}>
-                #{tag}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+          <div className="article-hero__actions">
+            <Link className="article-secondary-link" href="/blog">
+              Back to all articles
+            </Link>
+          </div>
+        </header>
 
-        <div className="rich-copy">
+        <div className="article-body rich-copy">
           <Content components={mdxComponents} />
         </div>
 
-        <div className="link-row">
-          <a href="/blog">Back to blog</a>
-        </div>
+        <nav className="article-return" aria-label="Article navigation">
+          <Link href="/blog">Back to blog</Link>
+          <Link href="/projects">Explore projects</Link>
+          <Link href="/">Return home</Link>
+        </nav>
       </article>
     </PageShell>
   );

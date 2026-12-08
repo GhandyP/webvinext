@@ -1,6 +1,6 @@
 ---
 title: "Campaign Effectiveness with PyMC"
-description: "Bayesian model for estimating expected conversions based on campaign spend and duration."
+description: "Bayesian modeling workflow using PyMC, FastAPI, and Flutter to estimate expected conversions across campaign spend and duration scenarios."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,30 @@ featured: false
 slug: "marketing-efectividad-campanas-pymc"
 category: "data"
 highlights:
-  - "Optimization by spend and duration"
-  - "Optimal scenarios and heatmap"
-  - "Expected conversion modeling"
-  - "Useful for budget decisions"
-architecture: "FastAPI backend with a Bayesian model and Flutter app to explore campaign combinations"
+  - "Bayesian conversion modeling parameterized by campaign spend and duration"
+  - "Scenario-grid evaluation and heatmap exploration for comparing budget combinations"
+  - "FastAPI service contract exposing structured posterior conversion estimates"
+  - "Flutter client designed to inspect parameter sensitivity before budget allocation"
+architecture: "Three-layer stack: a PyMC Bayesian conversion model, a FastAPI backend serving spend-and-duration scenario evaluations, and a Flutter interface rendering scenario heatmaps."
 challenges:
-  - "Exploring grids without losing speed"
-  - "Interpreting parameter sensitivity"
-  - "Avoiding overfitting with limited data"
-outcome: "A foundation for allocating budget to campaigns with better expected return"
+  - "Evaluating spend-by-duration scenario grids without sacrificing interactive response speed"
+  - "Communicating parameter sensitivity and uncertainty clearly to non-technical planners"
+  - "Controlling overfitting when historical campaign datasets are small or noisy"
+outcome: "A probabilistic scenario-comparison workflow structured to compare expected conversions across spend and duration combinations under explicit uncertainty."
 ---
 
 ## Problem
 
-Campaigns with different budgets and durations produce highly variable results.
+Marketing campaigns run with different budgets and durations often yield highly variable conversion outcomes. Relying on single historical averages makes it difficult to compare candidate spend-and-duration combinations or see how sensitive expected conversions are to limited data.
 
-## Approach
+## What Was Built
 
-I estimated expected conversions with PyMC to compare campaign scenarios.
+- **Bayesian conversion model (PyMC / Python):** Modeled expected conversions as a function of campaign spend and duration so scenario comparisons preserve uncertainty instead of collapsing to point guesses.
+- **Scenario evaluation API (FastAPI):** Exposed structured endpoints for querying candidate spend-and-duration combinations across scenario grids.
+- **Interactive heatmap client (Flutter):** Provided a visual scenario explorer so planners can inspect conversion surfaces and sensitivity across candidate budget allocations.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The analysis helps choose more profitable combinations before investing.
+- **What this record covers:** The Bayesian modeling workflow (PyMC → FastAPI → Flutter), spend-by-duration scenario evaluation design, and engineering tradeoffs around grid speed, sensitivity interpretation, and small-sample overfitting.
+- **What is not attached publicly:** No public source repository, live demo, campaign dataset, holdout validation metrics, or realized marketing ROI figures are linked to this entry. Treat this write-up as a modeling workflow case study rather than an audited marketing performance report.
+- **Companion URL:** Also referenced via the preserved companion slug [/projects/general-campaign-effectiveness-pymc](/projects/general-campaign-effectiveness-pymc).

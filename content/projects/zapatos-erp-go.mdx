@@ -1,0 +1,41 @@
+---
+title: "Shoe Manufacturing ERP Prototype (Go)"
+description: "Go-based ERP prototype for shoe manufacturing and operations with Docker packaging, bootstrap configuration, health/metrics probes, and redacted error handling."
+date: "2026-10-13T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - docker
+  - observability
+  - backend
+featured: false
+repositoryUrl: "https://github.com/GhandyP/zapatos-erp-go"
+slug: "zapatos-erp-go"
+category: "backend"
+highlights:
+  - "Self-contained Go 1.25+ ERP server for shoe-manufacturing operations runnable locally or in Docker"
+  - "Bootstrap configuration (`config/bootstrap.json`) with safe defaults for bind address, data directory, and local seed accounts"
+  - "Operational readiness primitives: unauthenticated `/health` and `/metrics` probes plus request/trace ID log correlation"
+  - "Redacted 5xx error responses preventing internal stack or storage details from leaking to clients"
+architecture: "Single-binary Go 1.25+ backend (`cmd/zapatos-erp`) backed by a mounted writable data directory (`/data` symlinked to `/app/data` in Docker) and declarative JSON bootstrap settings."
+challenges:
+  - "Keeping local execution and containerized volume mounts consistent across the bootstrap data-directory contract"
+  - "Building baseline operational observability (health probes, metrics, request/trace IDs) into an early ERP prototype"
+  - "Preventing internal errors and first-run seed accounts from leaking or misbehaving outside controlled environments"
+outcome: "A reproducible, container-ready Go ERP prototype that treats bootstrap predictability, trace-correlated logging, and error redaction as first-class foundations."
+---
+
+## Problem
+
+Early manufacturing ERP prototypes frequently skip operational basics—leaving data storage paths brittle, logs uncorrelated, and server errors noisy—which makes packaging and container deployment painful later. Even a focused domain prototype benefits from explicit startup contracts and safe failure behavior from day one.
+
+## What Was Built
+
+- **Local and containerized runtime (`cmd/zapatos-erp`, `Dockerfile`):** Runs on Go 1.25+ bound to `:3001` by default and ships a Docker image mapping a writable `/data` volume via `/app/data` so the bootstrap contract works identically inside containers.
+- **Declarative bootstrap configuration (`config/bootstrap.json`):** Supports `bindAddr`, `dataDir`, and controlled-environment `seedAccounts`, falling back to safe defaults when absent.
+- **Operational hygiene:** Exposes `/health` and `/metrics` probes, attaches request ID and trace correlation fields to logs, and redacts 5xx responses to avoid leaking internal details.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/zapatos-erp-go](https://github.com/GhandyP/zapatos-erp-go)), its Go 1.25+ runtime, Docker volume setup, bootstrap config schema, and documented operational notes.
+- **What is not attached publicly:** No hosted live deployment, factory production dataset, or load-test benchmark is attached; seed accounts are explicitly limited to local or controlled environments.

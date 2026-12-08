@@ -1,0 +1,41 @@
+---
+title: "Project Pipeline Agent (ADK Go)"
+description: "Go web app on Google ADK v2 where pure Go rules derive project blockers, Gemini explains and prioritizes actions, and tracker writes require named human approval."
+date: "2026-10-15T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - web-app
+featured: false
+repositoryUrl: "https://github.com/GhandyP/project-pipeline-agent"
+slug: "project-pipeline-agent"
+category: "ai"
+highlights:
+  - "Pure Go blocker-derivation rules taking snapshot, policy, and time with zero I/O or model dependence"
+  - "Agent tool surface strictly limited to read, dry-run proposal, and grounding-gate review—zero write tools"
+  - "At most one dry-run tracker update proposed per review, re-checked against live state before writing"
+  - "Named human approval required for every exact change set landing in the project tracker"
+architecture: "Go web application on Google ADK Go v2 separating pure-function blocker evaluation from a read-and-propose Gemini agent (`get_project_status`, `propose_update`, `submit_review`) and a human-approved tracker write boundary."
+challenges:
+  - "Drawing an enforceable architectural boundary between what an LLM explains and what software decides or writes"
+  - "Preventing stale proposed updates from overwriting changed project state during human review"
+  - "Keeping blocker severity and evidence deterministically testable without clock or model flakiness"
+outcome: "A concrete Go reference implementation demonstrating deterministic truth derivation paired with bounded, dry-run LLM assistance and explicit human write authority."
+---
+
+## Problem
+
+AI project-management assistants often blur explanation with decision-making by letting models infer project health ad hoc and mutate issue trackers directly. Engineering teams need deterministic blocker truth and an enforceable boundary showing where the model stops and human authority begins.
+
+## What Was Built
+
+- **Pure deterministic blocker rules:** Computes project blockers, severity, owner state, and supporting evidence as pure Go functions of a snapshot, a policy, and explicit time—with no I/O, clock coupling, or model calls—so rules are proven in unit tests.
+- **Zero-write agent tool surface:** Limits the Gemini ADK Go v2 agent to `get_project_status` (read), `propose_update` (at most one dry-run update), and `submit_review` (grounding gate), leaving the model with no write tool to invoke.
+- **Human-approved re-checked writes:** Applies a tracker update only after a named human approves the exact proposed change set and the tracker re-verifies project state before persisting.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/project-pipeline-agent](https://github.com/GhandyP/project-pipeline-agent)), its Go web app architecture, pure-function blocker engine, restricted ADK Go v2 tool contract, and human approval workflow.
+- **What is not attached publicly:** No hosted live instance, external Jira/Linear production connector, or enterprise team throughput benchmark is attached to this entry.

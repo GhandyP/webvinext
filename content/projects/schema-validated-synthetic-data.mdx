@@ -1,0 +1,41 @@
+---
+title: "Schema-Validated Synthetic Data (ADK Go)"
+description: "Dry-run Go and Google ADK v2 pipeline where the model compiles prose into a typed DatasetSpec, seeded Go generates records, and an independent validator re-checks every rule."
+date: "2026-10-14T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - data-validation
+featured: false
+repositoryUrl: "https://github.com/GhandyP/schema-validated-synthetic-data"
+slug: "schema-validated-synthetic-data"
+category: "ai"
+highlights:
+  - "Model never writes a single record—it only compiles natural language into a structured `DatasetSpec`"
+  - "Compiled specs are treated as untrusted input passing the exact same static rules as hand-written files"
+  - "Deterministic seeded Go generator (`internal/generate`) builds values so range, uniqueness, and FK rules hold by construction"
+  - "Independent validator (`internal/validate`) shares zero code with the generator and re-checks every rule before printing"
+architecture: "Go + Google ADK v2 dry-run pipeline isolating LLM spec compilation from seeded deterministic record generation (`internal/generate`) and an independent pure-Go rule verifier (`internal/validate`)."
+challenges:
+  - "Eliminating LLM hallucinations in synthetic datasets (out-of-range values, duplicate IDs, broken foreign keys)"
+  - "Preventing shared-bug blind spots by decoupling validation code completely from generation logic"
+  - "Enforcing strict dry-run hygiene with zero disk writes and zero reads from real data sources"
+outcome: "A provably schema-compliant synthetic data generator demonstrating how separating LLM spec compilation from deterministic generation and independent validation removes model error from data values."
+---
+
+## Problem
+
+Asking an LLM to generate synthetic JSON or CSV tables directly regularly produces broken foreign keys, duplicate identifiers, out-of-range numbers, and silently dropped constraints. Reliable test data needs mathematical guarantees rather than hopeful prompt instructions.
+
+## What Was Built
+
+- **Model-as-compiler boundary:** Confines the Google ADK Go v2 agent to compiling natural-language requests into a typed `DatasetSpec`, then subjects that compiled spec to the same static validation applied to hand-written specs.
+- **Seeded deterministic generation (`internal/generate`):** Builds every synthetic record in pure seeded Go arithmetic so the language model never enters the value path.
+- **Independent rule verification (`internal/validate`):** Shares zero code with the generator and re-derives every declared constraint before output—value types, ranges, closed domains, patterns, uniqueness, nullability, reference resolution, record counts, field order, and explicit synthetic payload labeling.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/schema-validated-synthetic-data](https://github.com/GhandyP/schema-validated-synthetic-data)), its Go + ADK Go v2 compiler/generator/validator separation, and independent validation guarantees.
+- **What is not attached publicly:** Dry-run only—nothing is written to disk, no real data source is read, and no hosted service or throughput benchmark is attached to this entry.

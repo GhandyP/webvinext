@@ -1,0 +1,41 @@
+---
+title: "Post-OCR Structured Field Extraction (ADK Go)"
+description: "Text-only Go 1.26 and Google ADK v2 extraction contract attaching exact source spans to typed fields, blocking low-confidence readiness, and requiring human review."
+date: "2026-10-14T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - document-processing
+featured: false
+repositoryUrl: "https://github.com/GhandyP/scanned-document-ocr-extraction"
+slug: "scanned-document-ocr-extraction"
+category: "ai"
+highlights:
+  - "Strict text-only post-OCR contract—explicitly neither an OCR engine nor an accounting/legal record writer"
+  - "Model output schema restricted to `{name, value, quote, confidence}` with zero evidence/page/span fields it could fabricate"
+  - "Deterministic Go code verifies exact character spans in the supplied OCR text and enforces policy confidence thresholds"
+  - "Refuses to mark a record ready while any field falls below policy confidence, escalating for human audit"
+architecture: "Go 1.26 + Google ADK Go v2 post-OCR extraction pipeline restricting model output to minimal `{name, value, quote, confidence}` proposals while deterministic Go owns span verification, confidence gating, and human-review readiness."
+challenges:
+  - "Preventing models from hallucinating plausible invoice totals or silently normalizing values not stated in OCR text"
+  - "Eliminating fabricated page numbers or offsets by removing evidence-location fields from the model's schema entirely"
+  - "Blocking low-confidence extracted fields from ever appearing settled or ready for storage"
+outcome: "A focused Go post-OCR extraction contract showing how minimal LLM output schemas paired with deterministic span and confidence validation make noisy document extraction auditable."
+---
+
+## Problem
+
+Extracting structured fields from noisy OCR output invites three expensive failures: fabricated numbers not present in the text, silent normalization of stated values, and low-confidence guesses slipping into accounting or legal records as settled facts.
+
+## What Was Built
+
+- **Minimal unforgeable model schema:** Constrains the ADK Go v2 (Gemini) agent to return only `{name, value, quote, confidence}`—omitting `evidence`, `page`, `line`, `start`, and `end` from the model schema so the LLM cannot invent citation coordinates.
+- **Deterministic Go span and readiness checks:** Locates and verifies exact character spans against the supplied OCR text in Go, applies policy confidence rules, and blocks readiness whenever a field requires human inspection.
+- **Honest system boundary:** Operates strictly on supplied document/OCR text without scanning images/PDFs or writing to downstream accounting or legal systems.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/scanned-document-ocr-extraction](https://github.com/GhandyP/scanned-document-ocr-extraction)), its Go 1.26 + ADK Go v2 schema restriction, deterministic span/confidence validation, and explicit scope boundaries.
+- **What is not attached publicly:** Not an OCR engine and does not read scans, images, or PDFs or write to external ERPs; no hosted API or commercial invoice accuracy benchmark is attached.

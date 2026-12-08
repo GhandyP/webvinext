@@ -1,0 +1,41 @@
+---
+title: "Source-Grounded News Summary (ADK Go)"
+description: "Go and Google ADK CLI that ingests batches or RSS/Atom feeds into verified claims, deduplicates syndicated wire copies, and blocks ungrounded or undated high-confidence summaries."
+date: "2026-10-14T00:00:00.000Z"
+status: "completed"
+stack:
+  - go
+  - google-adk
+  - gemini
+  - rss-atom
+featured: false
+repositoryUrl: "https://github.com/GhandyP/source-grounded-news-summary"
+slug: "source-grounded-news-summary"
+category: "ai"
+highlights:
+  - "Pure-Go offline policy layer verifies every cited source ID and verbatim quote exists in the supplied batch or RSS/Atom feeds"
+  - "Prevents undated articles from carrying `high` confidence and deduplicates syndicated wire copies into one story"
+  - "Two-stage ADK agent pipeline (claim extractor + theme/conflict/gap synthesizer) checked by one deterministic policy function"
+  - "Digest-bound approval for local alert export plus CI-verified offline tests including race detection"
+architecture: "Go + Google ADK CLI combining RSS/Atom and batch ingestion, a two-agent claim-extraction and synthesis pipeline, a deterministic offline Go grounding/deduplication policy layer, and digest-bound local export approval."
+challenges:
+  - "Catching schema-valid LLM summaries that invent source IDs, misquote text, or inflate confidence on undated articles"
+  - "Preventing syndicated wire copies reprinted across outlets from masquerading as multiple independent confirmations"
+  - "Keeping verification completely offline, deterministic, and race-tested in CI"
+outcome: "A Go news-synthesis CLI proving that structured JSON schemas are insufficient on their own and must be backed by deterministic quote, date, and syndication checks."
+---
+
+## Problem
+
+Structured-output schemas guarantee JSON shape, not factual fidelity: a news summarizer can still fabricate source IDs, paraphrase quotes inaccurately, assign high confidence to undated articles, or count one syndicated wire story reprinted by three outlets as three independent confirmations.
+
+## What Was Built
+
+- **Ingestion and two-agent reading pipeline:** Reads supplied article batches, RSS/Atom feeds, or both, passing content through a claim-extractor agent (required to quote cited spans) and a synthesizer agent grouping claims into themes, conflicts, and gaps.
+- **Deterministic Go policy gate:** Rejects any summary citing an unsupplied source or non-existent quotation, forbids `high` confidence on undated articles, and collapses syndicated copies into a single story before printing or local alert export behind digest-bound approval.
+- **Offline CI verification:** Runs offline verification and race-checked tests via GitHub Actions without sending summaries to external services.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/source-grounded-news-summary](https://github.com/GhandyP/source-grounded-news-summary)), its RSS/Atom ingestion, two-agent + deterministic Go policy design, syndication deduplication, and CI-backed offline test evidence.
+- **What is not attached publicly:** Local CLI only—nothing is sent externally automatically, and no hosted news aggregator or live editorial benchmark is attached.

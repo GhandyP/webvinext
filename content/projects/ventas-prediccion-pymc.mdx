@@ -1,6 +1,6 @@
 ---
 title: "Sales Forecasting with PyMC"
-description: "Bayesian model for estimating future sales with FastAPI and Flutter, focused on intervals and visualization."
+description: "Bayesian sales-forecasting workflow with PyMC, FastAPI, and Flutter returning posterior forecast intervals and Base64 chart output."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -9,29 +9,33 @@ stack:
   - fastapi
   - flutter
 featured: true
+repositoryUrl: "https://github.com/GhandyP/prediccion_ventas_bayes"
 slug: "ventas-prediccion-pymc"
 category: "data"
 highlights:
-  - "Bayesian forecast of future sales"
-  - "FastAPI API + Flutter app"
-  - "Uncertainty intervals and Base64 chart"
-  - "Reusable model for commercial analysis"
-architecture: "PyMC helper exposed through FastAPI and consumed from Flutter to capture historical sales and visualize the forecast"
+  - "Bayesian sales forecasting over historical series with explicit uncertainty intervals"
+  - "FastAPI service returning structured interval payloads alongside a Base64 forecast chart"
+  - "Flutter client built for inputting historical sales and inspecting projected ranges"
+  - "Sampling and contract design aimed at responsive interactive scenario review"
+architecture: "Three-layer stack pairing a PyMC Bayesian forecasting helper with a FastAPI service returning forecast intervals and a Base64 chart to a Flutter client."
 challenges:
-  - "Tuning sampling without slowing the experience"
-  - "Explaining uncertainty in a useful way"
-  - "Keeping the API contract stable"
-outcome: "A practical way to estimate future sales and explore scenarios with fewer rigid assumptions"
+  - "Tuning Bayesian sampling settings so interactive forecast requests stay responsive"
+  - "Presenting credible intervals clearly enough for commercial planning discussions"
+  - "Keeping the FastAPI request and chart-response contract stable for the Flutter client"
+outcome: "An end-to-end probabilistic forecasting workflow that pairs historical sales input with uncertainty intervals and chart visualization."
 ---
 
 ## Problem
 
-Sales projections often rely too heavily on simple averages and leave little visibility into uncertainty.
+Sales projections built on simple moving averages hide forecast uncertainty and leave commercial teams guessing about downside and upside range. Interactive planning benefits from viewing projected sales as credible intervals rather than a single deterministic line.
 
-## Approach
+## What Was Built
 
-I built a Bayesian workflow to capture historical sales, infer the future distribution, and present the results in an app.
+- **Bayesian forecasting helper (PyMC / Python):** Infers future sales distributions and credible intervals from submitted historical sales series.
+- **Forecast API (FastAPI):** Exposes a typed endpoint that accepts historical observations and returns structured interval estimates together with a Base64-encoded forecast chart.
+- **Interactive client (Flutter):** Captures historical sales inputs and displays the resulting forecast intervals and chart for commercial scenario review.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The project enables planning with more realistic intervals and a clearer reading of the forecast.
+- **What this record covers:** The public repository ([GhandyP/prediccion_ventas_bayes](https://github.com/GhandyP/prediccion_ventas_bayes)), its PyMC → FastAPI → Flutter sales-forecasting architecture, interval and Base64 chart contract, and engineering tradeoffs around sampling latency and API stability.
+- **What is not attached publicly:** No hosted live demo, historical sales dataset, or out-of-sample forecast accuracy benchmark (such as MAPE or RMSE) is linked to this entry. Treat this write-up as a forecasting workflow case study rather than a verified predictive accuracy audit.

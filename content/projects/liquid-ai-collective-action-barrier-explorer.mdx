@@ -1,0 +1,41 @@
+---
+title: "Collective Action Barrier Explorer (D1 Prototype)"
+description: "Local Streamlit research and facilitation prototype turning bounded, anonymized evidence into six testable collective-action hypotheses for human review."
+date: "2026-10-02T00:00:00.000Z"
+status: "completed"
+stack:
+  - python
+  - streamlit
+  - ai-facilitation
+  - research
+featured: false
+repositoryUrl: "https://github.com/GhandyP/liquid-ai-collective-action-barrier-explorer"
+slug: "liquid-ai-collective-action-barrier-explorer"
+category: "ai"
+highlights:
+  - "Open-source facilitation prototype generating six independent hypothesis probabilities, triage status, and a next diagnostic probe"
+  - "Includes both a fictional synthetic demo and a manually curated European election abstention case"
+  - "Explicit offline `mock` mode plus opt-in `live` OpenRouter prompt-bridge mode with human facilitator decision recording"
+  - "Strict epistemic boundary: outputs testable hypotheses for human review—never identifies causes or profiles individuals"
+architecture: "Stateless local Streamlit application storing review decisions only in in-memory session state (no database or account system), supporting deterministic offline mock fixtures and an opt-in OpenRouter System One Adapter bridge."
+challenges:
+  - "Designing a diagnostic AI interface that actively resists causal overclaiming and individual profiling"
+  - "Keeping human facilitator agency central with explicit pending, confirmed, corrected, or rejected review states"
+  - "Separating offline reproducible fixture review from optional external LLM calls"
+outcome: "A transparent research and facilitation prototype showing how bounded diagnostic hypotheses can support human inquiry without masquerading as causal proof."
+---
+
+## Problem
+
+Diagnostic tools analyzing why groups hesitate to act often blur correlation with causation or quietly profile individuals behind opaque scores. Research facilitators need a bounded, auditable workspace that proposes testable hypotheses and leaves judgment entirely with human reviewers.
+
+## What Was Built
+
+- **Local Streamlit review workspace:** Walks a facilitator through one prepared case at a time—shipping a fictional synthetic demonstration and one manually curated European election abstention case—stored strictly in in-memory session state with no database or accounts.
+- **Structured hypothesis output and human review:** Produces six independent hypothesis probabilities, a local triage status, an optional score, and a suggested next diagnostic probe, allowing the facilitator to record pending, confirmed, corrected, or rejected decisions.
+- **Offline mock and opt-in live bridge:** Runs offline via a fixed `mock` fixture by default and supports an explicitly selected `live` mode via an OpenRouter prompt-based System One Adapter bridge.
+
+## Evidence and Interpretation Limits
+
+- **What this record covers:** The public repository ([GhandyP/liquid-ai-collective-action-barrier-explorer](https://github.com/GhandyP/liquid-ai-collective-action-barrier-explorer)), its Streamlit facilitation UI, synthetic and curated European abstention cases, and epistemic safety boundaries.
+- **What is not attached publicly:** Does not identify causes, profile people, or make decisions about individuals. The offline `mock` mode uses a fixed fixture, the optional OpenRouter bridge is unverified and is **not** native Liquid D1, and no hosted live instance is attached.

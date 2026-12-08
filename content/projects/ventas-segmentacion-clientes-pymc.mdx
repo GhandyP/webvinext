@@ -1,6 +1,6 @@
 ---
 title: "Customer Segmentation with PyMC"
-description: "Bayesian segmentation to group customers and prioritize sales actions with FastAPI and Flutter."
+description: "Probabilistic customer-segmentation workflow using PyMC, FastAPI, and Flutter to expose mixture weights, cluster centers, and partial membership."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -9,29 +9,33 @@ stack:
   - fastapi
   - flutter
 featured: false
+repositoryUrl: "https://github.com/GhandyP/segmentacion_clientes_bayes"
 slug: "ventas-segmentacion-clientes-pymc"
 category: "data"
 highlights:
-  - "Bayesian customer clustering"
-  - "Weights, responsibilities, and cluster centers"
-  - "Visual app for exploring results"
-  - "Useful for commercial prioritization"
-architecture: "FastAPI backend exposing probabilistic segmentation and Flutter frontend for reviewing clusters and customer distribution"
+  - "Bayesian mixture clustering reporting cluster weights, centers, and soft responsibilities"
+  - "Partial cluster-membership view distinct from binary lead-conversion scoring"
+  - "FastAPI backend exposing structured segment payloads for downstream exploration"
+  - "Flutter client designed for reviewing customer affinity distributions across groups"
+architecture: "Three-layer stack with a PyMC probabilistic clustering helper behind a FastAPI service and a Flutter client for inspecting cluster weights, centers, and customer distributions."
 challenges:
-  - "Choosing truly informative behavioral variables"
-  - "Representing partial cluster membership"
-  - "Making the result understandable for business"
-outcome: "A foundation for treating customers as affinity groups rather than a single homogeneous mass"
+  - "Selecting behavioral variables that separate customer groups meaningfully"
+  - "Communicating soft, partial cluster membership clearly instead of forcing rigid buckets"
+  - "Translating mixture weights and responsibilities into readable commercial segments"
+outcome: "A probabilistic segmentation workflow for exploring customer affinity groups with explicit partial membership rather than hard, one-size-fits-all buckets."
 ---
 
 ## Problem
 
-Not all customers respond the same, and flat segmentation falls short for commercial decisions.
+Treating an entire customer base as homogeneous—or forcing borderline customers into rigid, hard-edged clusters—obscures nuanced buying behavior. Commercial teams need a way to inspect customer affinity groups while preserving partial membership when behavior spans segments.
 
-## Approach
+## What Was Built
 
-I used PyMC to model segment membership and expose the result as a consumable API.
+- **Probabilistic clustering layer (PyMC / Python):** Estimates mixture weights, cluster centers, and customer-level responsibilities so partial segment membership remains explicit.
+- **Segmentation service (FastAPI):** Exposes structured cluster parameters and customer assignment probabilities through a consumable API, distinct from single-target lead conversion scoring.
+- **Exploration interface (Flutter):** Visualizes cluster composition and customer distribution so commercial teams can inspect affinity groups.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The workflow enables more precise prioritization of campaigns and messages.
+- **What this record covers:** The public repository ([GhandyP/segmentacion_clientes_bayes](https://github.com/GhandyP/segmentacion_clientes_bayes)), its PyMC → FastAPI → Flutter probabilistic segmentation workflow, mixture-model outputs (weights, responsibilities, centers), and design constraints around interpretable soft clustering.
+- **What is not attached publicly:** No hosted live demo, customer dataset, or campaign conversion comparison is linked to this entry. Treat this write-up as an architecture and clustering workflow description rather than a measured commercial uplift study.

@@ -1,6 +1,6 @@
 ---
 title: "Training Impact with PyMC"
-description: "Bayesian evaluation of the effect of training programs on skills before and after."
+description: "Bayesian before-and-after skill comparison workflow using PyMC, FastAPI, and Flutter to inspect per-employee change distributions."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -12,26 +12,29 @@ featured: false
 slug: "rrhh-impacto-capacitacion-pymc"
 category: "data"
 highlights:
-  - "Before/after training comparison"
-  - "Employees with significant improvement"
-  - "Results visualization and per-record detail"
-  - "Useful approach for L&D"
-architecture: "Bayesian workflow with a FastAPI backend and Flutter app to evaluate training impact on employee records"
+  - "Bayesian before-and-after skill comparison across employee records"
+  - "Separates notable score shifts from minor baseline noise with posterior intervals"
+  - "Per-record detail and summary visualization served via FastAPI to Flutter"
+  - "Structured workflow for learning-and-development review under explicit uncertainty"
+architecture: "Three-layer stack combining a PyMC before/after comparison model, a FastAPI backend exposing aggregate and per-record change estimates, and a Flutter client for visual review."
 challenges:
-  - "Measuring real improvement rather than noise"
-  - "Presenting results in a comprehensible way"
-  - "Separating meaningful cases from minor changes"
-outcome: "A more solid way to justify training programs with evidence"
+  - "Separating meaningful before/after score shifts from normal measurement variation"
+  - "Presenting posterior change estimates clearly for non-statistical L&D stakeholders"
+  - "Avoiding causal overclaims when comparing observational pre/post records without a control group"
+outcome: "A structured before-and-after evaluation workflow that surfaces per-employee change distributions and uncertainty for L&D review."
 ---
 
 ## Problem
 
-Training is often evaluated without enough rigor, making it hard to distinguish real improvement from normal variation.
+Evaluating training programs from raw before-and-after averages hides individual variation and makes it hard to separate meaningful skill shifts from measurement noise. L&D teams need a clearer way to inspect pre/post changes at both aggregate and per-record levels.
 
-## Approach
+## What Was Built
 
-I compared skills before and after using a Bayesian model to estimate impact.
+- **Before/after Bayesian model (PyMC / Python):** Compares pre-training and post-training skill measurements as distributions to flag notable shifts alongside uncertainty.
+- **Evaluation API (FastAPI):** Exposes overall comparison summaries and per-employee change details through structured endpoints.
+- **Review client (Flutter):** Renders before/after comparisons and individual record breakdowns for L&D exploration.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The project helps measure which programs truly improve capabilities.
+- **What this record covers:** The PyMC → FastAPI → Flutter before/after comparison workflow and per-record visualization design.
+- **What is not attached publicly:** No public repository, live demo, employee dataset, or controlled experimental study is linked to this entry. Observational before/after score changes do not by themselves prove that training caused any observed score change.

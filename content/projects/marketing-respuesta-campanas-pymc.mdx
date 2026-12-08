@@ -1,6 +1,6 @@
 ---
 title: "Campaign Response with PyMC"
-description: "Bayesian model for estimating customer response to marketing campaigns and improving budget allocation."
+description: "Simple PyMC Bayesian binary-response model with posterior predictive analysis for estimating email campaign response probability."
 date: "2026-03-27T00:00:00.000Z"
 status: "completed"
 stack:
@@ -11,26 +11,29 @@ featured: false
 slug: "marketing-respuesta-campanas-pymc"
 category: "data"
 highlights:
-  - "Prediction of email campaign response"
-  - "Foundation for segmentation and personalization"
-  - "Budget optimization by channel"
-  - "Effectiveness analysis with uncertainty"
-architecture: "Simple Bayesian model for binary response with posterior predictive analysis of historical campaigns"
+  - "Binary email-response probability modeled with PyMC posterior predictive sampling"
+  - "Explicit uncertainty bounds to avoid over-interpreting limited historical campaign data"
+  - "Focused on customer response rates rather than spend-and-duration budget heatmaps"
+  - "Interpretable output structure intended to guide targeting and follow-up testing"
+architecture: "Compact PyMC Bayesian binary-response model applying posterior predictive analysis to historical email campaign records."
 challenges:
-  - "Balancing model simplicity with useful business signals"
-  - "Avoiding hard conclusions with limited data"
-  - "Keeping the analysis interpretable for marketing"
-outcome: "A more robust way to measure response probability and guide campaigns with better judgment"
+  - "Balancing model simplicity with useful marketing response signals"
+  - "Avoiding rigid conclusions when historical sample sizes are small"
+  - "Keeping posterior probability outputs readable for campaign planning"
+outcome: "A transparent probabilistic baseline for estimating email response probability under uncertainty before scaling a campaign."
 ---
 
 ## Problem
 
-Not all campaigns perform the same, and marketing needs a better way to estimate impact before spending.
+Evaluating email campaigns from raw conversion percentages alone makes it difficult to tell whether a small historical sample reflects genuine lift or noise. Marketing teams need an interpretable way to estimate binary response probability with explicit uncertainty before reallocating budget.
 
-## Approach
+## What Was Built
 
-I modeled response probability with PyMC using historical campaign data.
+- **Binary response model (PyMC / Python):** Estimates customer email-response probability from historical campaign data using Bayesian inference.
+- **Posterior predictive analysis:** Summarizes expected response rates as distributions rather than point percentages so small-sample uncertainty remains visible.
+- **Distinct campaign scope:** Focuses specifically on binary customer response probability, complementing rather than duplicating spend-and-duration campaign scenario models.
 
-## Outcome
+## Evidence and Interpretation Limits
 
-The model helps prioritize campaigns and adjust budget with a more useful probabilistic view.
+- **What this record covers:** A compact PyMC binary-response formulation and posterior predictive workflow for historical email campaign analysis.
+- **What is not attached publicly:** No public notebook, repository, live campaign dataset, or measured budget-allocation lift is linked to this entry. Treat this write-up as a modeling workflow description rather than an audited marketing performance report.
