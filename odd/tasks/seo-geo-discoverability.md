@@ -47,7 +47,7 @@ Si los bots no pueden leer tu sitio, no existes para ellos.
   - **PerplexityBot** → Perplexity
   - **Bingbot** → ayuda a ChatGPT y Copilot
 
-Puedes bloquear los bots de entrenamiento (como GPTBot) si no quieres que usen tu contenido para entrenar modelos, sin afectar la aparición en búsquedas.  
+Puedes bloquear los bots de entrenamiento (como GPTBot) si no quieres que usen tu contenido para entrenar modelos, sin afectar la aparición en búsquedas.\
 Asegúrate también de que tu CDN, firewall o plugins de seguridad no los bloqueen. El contenido debe ser legible sin depender mucho de JavaScript (muchos crawlers de IA no ejecutan JS bien).
 
 ### 2. SEO clásico sólido (sigue siendo la base)
